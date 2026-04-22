@@ -1,0 +1,4079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub Control Center</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root, [data-theme="dark"] {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --bg-hover: #1f252d;
+    --border: #30363d;
+    --border-hover: #484f58;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --text-muted: #6e7681;
+    --accent-green: #3fb950;
+    --accent-green-bg: rgba(63, 185, 80, 0.12);
+    --accent-purple: #bc8cff;
+    --accent-purple-bg: rgba(188, 140, 255, 0.12);
+    --accent-red: #f85149;
+    --accent-red-bg: rgba(248, 81, 73, 0.12);
+    --accent-blue: #58a6ff;
+    --accent-blue-bg: rgba(88, 166, 255, 0.12);
+    --accent-orange: #d29922;
+    --accent-orange-bg: rgba(210, 153, 34, 0.12);
+    --accent-yellow: #e3b341;
+    --grid-color: rgba(88,166,255,0.03);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --shadow: 0 3px 12px rgba(0,0,0,0.3);
+  }
+
+  /* ═══ LIGHT THEME ═══ */
+  [data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f6f8fa;
+    --bg-tertiary: #eaeef2;
+    --bg-hover: #f0f3f6;
+    --border: #d0d7de;
+    --border-hover: #afb8c1;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --text-muted: #8c959f;
+    --accent-green: #1a7f37;
+    --accent-green-bg: rgba(26, 127, 55, 0.1);
+    --accent-purple: #8250df;
+    --accent-purple-bg: rgba(130, 80, 223, 0.1);
+    --accent-red: #d1242f;
+    --accent-red-bg: rgba(209, 36, 47, 0.1);
+    --accent-blue: #0969da;
+    --accent-blue-bg: rgba(9, 105, 218, 0.1);
+    --accent-orange: #9a6700;
+    --accent-orange-bg: rgba(154, 103, 0, 0.1);
+    --accent-yellow: #bf8700;
+    --grid-color: rgba(9,105,218,0.04);
+    --shadow: 0 3px 12px rgba(0,0,0,0.08);
+  }
+
+  /* ═══ MIDNIGHT (deep blue) ═══ */
+  [data-theme="midnight"] {
+    --bg-primary: #0a0e27;
+    --bg-secondary: #131a3a;
+    --bg-tertiary: #1c254d;
+    --bg-hover: #1a2244;
+    --border: #2d3968;
+    --border-hover: #4a5990;
+    --text-primary: #e8ecff;
+    --text-secondary: #9ba5c8;
+    --text-muted: #6e7aa3;
+    --accent-green: #4ade80;
+    --accent-green-bg: rgba(74, 222, 128, 0.15);
+    --accent-purple: #c084fc;
+    --accent-purple-bg: rgba(192, 132, 252, 0.15);
+    --accent-red: #fb7185;
+    --accent-red-bg: rgba(251, 113, 133, 0.15);
+    --accent-blue: #60a5fa;
+    --accent-blue-bg: rgba(96, 165, 250, 0.15);
+    --accent-orange: #fbbf24;
+    --accent-orange-bg: rgba(251, 191, 36, 0.15);
+    --accent-yellow: #facc15;
+    --grid-color: rgba(96,165,250,0.04);
+    --shadow: 0 3px 16px rgba(0,0,0,0.4);
+  }
+
+  /* ═══ SOLARIZED ═══ */
+  [data-theme="solarized"] {
+    --bg-primary: #002b36;
+    --bg-secondary: #073642;
+    --bg-tertiary: #0b4754;
+    --bg-hover: #0a4050;
+    --border: #174a56;
+    --border-hover: #2c6070;
+    --text-primary: #fdf6e3;
+    --text-secondary: #93a1a1;
+    --text-muted: #657b83;
+    --accent-green: #859900;
+    --accent-green-bg: rgba(133, 153, 0, 0.15);
+    --accent-purple: #6c71c4;
+    --accent-purple-bg: rgba(108, 113, 196, 0.15);
+    --accent-red: #dc322f;
+    --accent-red-bg: rgba(220, 50, 47, 0.15);
+    --accent-blue: #268bd2;
+    --accent-blue-bg: rgba(38, 139, 210, 0.15);
+    --accent-orange: #cb4b16;
+    --accent-orange-bg: rgba(203, 75, 22, 0.15);
+    --accent-yellow: #b58900;
+    --grid-color: rgba(38,139,210,0.04);
+    --shadow: 0 3px 14px rgba(0,0,0,0.35);
+  }
+
+  /* ═══ DRACULA ═══ */
+  [data-theme="dracula"] {
+    --bg-primary: #282a36;
+    --bg-secondary: #343746;
+    --bg-tertiary: #44475a;
+    --bg-hover: #3a3d4e;
+    --border: #44475a;
+    --border-hover: #6272a4;
+    --text-primary: #f8f8f2;
+    --text-secondary: #bfbfbf;
+    --text-muted: #6272a4;
+    --accent-green: #50fa7b;
+    --accent-green-bg: rgba(80, 250, 123, 0.12);
+    --accent-purple: #bd93f9;
+    --accent-purple-bg: rgba(189, 147, 249, 0.15);
+    --accent-red: #ff5555;
+    --accent-red-bg: rgba(255, 85, 85, 0.12);
+    --accent-blue: #8be9fd;
+    --accent-blue-bg: rgba(139, 233, 253, 0.12);
+    --accent-orange: #ffb86c;
+    --accent-orange-bg: rgba(255, 184, 108, 0.12);
+    --accent-yellow: #f1fa8c;
+    --grid-color: rgba(139,233,253,0.04);
+    --shadow: 0 3px 14px rgba(0,0,0,0.4);
+  }
+
+  /* ═══ SEPIA (warm paper) ═══ */
+  [data-theme="sepia"] {
+    --bg-primary: #f5ecd9;
+    --bg-secondary: #ebe0c8;
+    --bg-tertiary: #e0d3b5;
+    --bg-hover: #e8dcc2;
+    --border: #c9b895;
+    --border-hover: #a89973;
+    --text-primary: #3c2e1a;
+    --text-secondary: #6b5a3e;
+    --text-muted: #9a8862;
+    --accent-green: #3f6e2a;
+    --accent-green-bg: rgba(63, 110, 42, 0.12);
+    --accent-purple: #7c4a89;
+    --accent-purple-bg: rgba(124, 74, 137, 0.12);
+    --accent-red: #a8361a;
+    --accent-red-bg: rgba(168, 54, 26, 0.12);
+    --accent-blue: #2a5a8f;
+    --accent-blue-bg: rgba(42, 90, 143, 0.12);
+    --accent-orange: #a8651a;
+    --accent-orange-bg: rgba(168, 101, 26, 0.12);
+    --accent-yellow: #8a6d1a;
+    --grid-color: rgba(60,46,26,0.04);
+    --shadow: 0 3px 12px rgba(60,46,26,0.12);
+  }
+
+  /* ═══ FOREST (green-tinted dark) ═══ */
+  [data-theme="forest"] {
+    --bg-primary: #0f1a14;
+    --bg-secondary: #182820;
+    --bg-tertiary: #20362c;
+    --bg-hover: #1d3028;
+    --border: #2d4a3a;
+    --border-hover: #446b56;
+    --text-primary: #e4f0e8;
+    --text-secondary: #9db3a5;
+    --text-muted: #6e8a78;
+    --accent-green: #7fd99b;
+    --accent-green-bg: rgba(127, 217, 155, 0.15);
+    --accent-purple: #d0a0ff;
+    --accent-purple-bg: rgba(208, 160, 255, 0.12);
+    --accent-red: #ff7a7a;
+    --accent-red-bg: rgba(255, 122, 122, 0.12);
+    --accent-blue: #7ec4ff;
+    --accent-blue-bg: rgba(126, 196, 255, 0.15);
+    --accent-orange: #ffc17a;
+    --accent-orange-bg: rgba(255, 193, 122, 0.12);
+    --accent-yellow: #e8d87a;
+    --grid-color: rgba(127,217,155,0.04);
+    --shadow: 0 3px 14px rgba(0,0,0,0.35);
+  }
+
+  /* ─── Theme Switcher ─── */
+  .theme-switcher {
+    position: relative;
+  }
+  .theme-btn {
+    width: 36px; height: 36px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: all 0.15s;
+    font-size: 16px;
+  }
+  .theme-btn:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    transform: rotate(20deg);
+  }
+  .theme-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 6px;
+    min-width: 190px;
+    box-shadow: var(--shadow);
+    z-index: 50;
+    opacity: 0; pointer-events: none;
+    transform: translateY(-6px);
+    transition: all 0.15s;
+  }
+  .theme-menu.open {
+    opacity: 1; pointer-events: auto;
+    transform: translateY(0);
+  }
+  .theme-option {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-primary);
+    transition: background 0.1s;
+  }
+  .theme-option:hover { background: var(--bg-tertiary); }
+  .theme-option.active {
+    background: var(--accent-blue-bg);
+    color: var(--accent-blue);
+  }
+  .theme-swatch {
+    width: 24px; height: 18px;
+    border-radius: 5px;
+    border: 1px solid rgba(128,128,128,0.3);
+    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--sw-a), var(--sw-b));
+  }
+  .theme-option .check {
+    margin-left: auto;
+    color: var(--accent-blue);
+    opacity: 0;
+    font-size: 14px;
+  }
+  .theme-option.active .check { opacity: 1; }
+  /* ─── Theme Switcher END ─── */
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.5;
+    transition: background 0.2s, color 0.2s;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none; z-index: 0;
+  }
+  .app { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  /* ─── Header ─── */
+  .header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 24px; padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-icon {
+    width: 44px; height: 44px;
+    background: var(--bg-tertiary); border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: grid; place-items: center;
+  }
+  .header-icon svg { width: 24px; height: 24px; fill: var(--accent-blue); }
+  .header h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px; font-weight: 700; letter-spacing: -0.5px;
+  }
+  .header h1 span { color: var(--accent-blue); }
+  .header .repo-tag {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: var(--radius);
+    display: none;
+  }
+
+  /* ─── Input Bar ─── */
+  .input-bar {
+    display: flex; gap: 10px;
+    margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .input-bar input {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; padding: 10px 14px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--text-primary);
+    outline: none; transition: border-color 0.2s;
+  }
+  .input-bar input:focus { border-color: var(--accent-blue); }
+  .input-bar input[type="text"] { flex: 1; min-width: 220px; }
+  .input-bar input[type="password"] { width: 260px; }
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    padding: 10px 20px;
+    border: none; border-radius: var(--radius);
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent-blue); color: #fff; }
+  .btn-primary:hover { background: #79c0ff; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-ghost {
+    background: var(--bg-secondary); color: var(--text-primary);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--border-hover); background: var(--bg-tertiary); }
+  .btn-danger { background: var(--accent-red-bg); color: var(--accent-red); border: 1px solid rgba(248,81,73,0.3); }
+  .btn-danger:hover { background: rgba(248,81,73,0.2); }
+  .btn-success { background: var(--accent-green-bg); color: var(--accent-green); border: 1px solid rgba(63,185,80,0.3); }
+  .btn-success:hover { background: rgba(63,185,80,0.2); }
+  .token-hint {
+    width: 100%; font-size: 12px; color: var(--text-muted);
+    margin-top: -4px; font-family: 'JetBrains Mono', monospace;
+  }
+  .token-hint a { color: var(--accent-blue); text-decoration: none; }
+
+  /* ─── Tabs ─── */
+  .tabs {
+    display: flex; gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow-x: auto;
+  }
+  .tab {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    padding: 10px 16px;
+    background: none; border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--text-primary); }
+  .tab.active { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+  .tab-badge {
+    display: inline-block; margin-left: 6px;
+    font-size: 11px; padding: 1px 7px;
+    background: var(--bg-tertiary); border-radius: 10px;
+    color: var(--text-muted);
+  }
+  .tab.active .tab-badge { background: var(--accent-blue-bg); color: var(--accent-blue); }
+
+  /* ─── Stats Grid ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px; margin-bottom: 20px;
+    animation: fadeIn 0.4s ease;
+  }
+  .stat-card {
+    padding: 14px 18px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .stat-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: grid; place-items: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .stat-icon.open { background: var(--accent-green-bg); color: var(--accent-green); }
+  .stat-icon.closed { background: var(--accent-purple-bg); color: var(--accent-purple); }
+  .stat-icon.pr { background: var(--accent-purple-bg); color: var(--accent-purple); }
+  .stat-icon.total { background: var(--accent-blue-bg); color: var(--accent-blue); }
+  .stat-icon.warn { background: var(--accent-orange-bg); color: var(--accent-orange); }
+  .stat-icon.danger { background: var(--accent-red-bg); color: var(--accent-red); }
+  .stat-label {
+    font-size: 11px; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px; font-weight: 700;
+  }
+  .stat-sub { font-size: 11px; color: var(--text-muted); }
+
+  /* ─── Chart Cards ─── */
+  .chart-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px; margin-bottom: 20px;
+  }
+  .chart-card {
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 18px;
+    animation: fadeIn 0.4s ease;
+  }
+  .chart-card h3 {
+    font-size: 13px; font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+
+  /* Bar chart rows */
+  .bar-row {
+    display: grid; grid-template-columns: 120px 1fr 40px;
+    align-items: center; gap: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label {
+    color: var(--text-primary);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .bar-track {
+    height: 8px; background: var(--bg-tertiary);
+    border-radius: 4px; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+  .bar-count {
+    text-align: right; font-family: 'JetBrains Mono', monospace;
+    color: var(--text-secondary); font-size: 12px;
+  }
+
+  /* Assignee avatar row */
+  .person-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .person-row:last-child { border-bottom: none; }
+  .person-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid var(--border);
+  }
+  .person-name { flex: 1; font-size: 13px; }
+  .person-stats {
+    display: flex; gap: 8px; font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .person-stats .open { color: var(--accent-green); }
+  .person-stats .closed { color: var(--accent-purple); }
+
+  /* Sparkline */
+  .sparkline { width: 100%; height: 80px; }
+
+  /* ─── Toolbar ─── */
+  .toolbar {
+    display: flex; gap: 10px; margin-bottom: 16px;
+    flex-wrap: wrap; align-items: center;
+    animation: fadeIn 0.4s ease;
+  }
+  .search-box { flex: 1; min-width: 200px; position: relative; }
+  .search-box input {
+    width: 100%; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; padding: 9px 14px 9px 36px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--text-primary);
+    outline: none; transition: border-color 0.2s;
+  }
+  .search-box input:focus { border-color: var(--accent-blue); }
+  .search-box svg {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px; stroke: var(--text-muted);
+  }
+  .filter-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 8px 14px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--text-secondary);
+    cursor: pointer; transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--border-hover); color: var(--text-primary); }
+  .filter-btn.active {
+    background: var(--accent-blue-bg); border-color: var(--accent-blue);
+    color: var(--accent-blue);
+  }
+  .sort-select, .state-select {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; padding: 8px 12px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--text-secondary);
+    cursor: pointer; outline: none;
+  }
+  .sort-select option, .state-select option { background: var(--bg-secondary); }
+
+  /* ─── Issues List ─── */
+  .issues-list { animation: fadeIn 0.4s ease; }
+  .issue-row {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 12px; align-items: start;
+    padding: 14px 16px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 6px;
+    transition: border-color 0.15s, background 0.15s;
+    cursor: pointer;
+  }
+  .issue-row:hover { border-color: var(--border-hover); background: var(--bg-tertiary); }
+  .issue-state-icon {
+    width: 28px; height: 28px;
+    display: grid; place-items: center; margin-top: 1px;
+  }
+  .issue-state-icon svg { width: 18px; height: 18px; }
+  .issue-state-icon.open svg { fill: var(--accent-green); }
+  .issue-state-icon.closed svg { fill: var(--accent-purple); }
+  .issue-state-icon.pr-open svg { fill: var(--accent-green); }
+  .issue-state-icon.pr-merged svg { fill: var(--accent-purple); }
+  .issue-state-icon.pr-closed svg { fill: var(--accent-red); }
+  .issue-body { min-width: 0; }
+  .issue-title {
+    font-weight: 600; font-size: 15px;
+    margin-bottom: 4px; word-break: break-word;
+  }
+  .issue-title .issue-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: var(--text-muted);
+    font-weight: 400; margin-right: 4px;
+  }
+  .issue-labels {
+    display: inline-flex; gap: 5px; flex-wrap: wrap;
+    margin-left: 6px;
+  }
+  .label-tag {
+    font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 99px;
+    line-height: 1.5; white-space: nowrap;
+  }
+  .issue-meta {
+    font-size: 12px; color: var(--text-muted);
+    display: flex; gap: 12px; flex-wrap: wrap;
+    align-items: center; margin-top: 2px;
+  }
+  .issue-right {
+    display: flex; flex-direction: column;
+    align-items: flex-end; gap: 6px;
+    white-space: nowrap;
+  }
+  .assignee-stack { display: flex; flex-direction: row-reverse; }
+  .assignee-avatar {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid var(--bg-secondary); margin-left: -8px;
+  }
+  .assignee-avatar:last-child { margin-left: 0; }
+  .comment-count {
+    font-size: 12px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .comment-count svg { width: 14px; height: 14px; fill: var(--text-muted); }
+
+  /* ─── Pagination ─── */
+  .pagination {
+    display: flex; justify-content: center; gap: 8px;
+    margin-top: 20px;
+  }
+  .page-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 500;
+    padding: 7px 14px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--text-secondary);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .page-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+  .page-btn.active { background: var(--accent-blue); color: #fff; border-color: var(--accent-blue); }
+  .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ─── Modal / Drawer ─── */
+  .overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+    z-index: 99; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .overlay.active { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: 100%;
+    background: var(--bg-primary);
+    border-left: 1px solid var(--border);
+    z-index: 100;
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .drawer.active { transform: translateX(0); }
+  .drawer-header {
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px;
+    flex-shrink: 0;
+    background: var(--bg-secondary);
+  }
+  .drawer-close {
+    width: 36px; height: 36px;
+    background: var(--bg-primary); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--text-secondary);
+    cursor: pointer; display: grid; place-items: center;
+    font-size: 16px;
+  }
+  .drawer-close:hover { background: var(--bg-tertiary); color: var(--text-primary); }
+  .drawer-title { flex: 1; min-width: 0; }
+  .drawer-title h2 {
+    font-size: 20px; font-weight: 700;
+    overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .drawer-title .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; color: var(--text-muted);
+    font-weight: 400;
+  }
+  .state-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 10px; border-radius: 99px;
+    white-space: nowrap;
+  }
+  .state-badge.open { background: var(--accent-green-bg); color: var(--accent-green); border: 1px solid rgba(63,185,80,0.3); }
+  .state-badge.closed { background: var(--accent-purple-bg); color: var(--accent-purple); border: 1px solid rgba(188,140,255,0.3); }
+  .state-badge.merged { background: var(--accent-purple-bg); color: var(--accent-purple); border: 1px solid rgba(188,140,255,0.3); }
+
+  /* Two-column body: main content (left) + sidebar (right) */
+  .drawer-body {
+    flex: 1; overflow-y: auto;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+    padding: 28px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .drawer-main { min-width: 0; }
+  .drawer-side {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .drawer-body::-webkit-scrollbar { width: 8px; }
+  .drawer-body::-webkit-scrollbar-track { background: var(--bg-primary); }
+  .drawer-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .drawer-body::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+
+  /* Sidebar cards */
+  .side-card {
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px 16px;
+  }
+  .side-card h5 {
+    font-size: 11px; font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .side-card h5 .edit-link {
+    font-size: 11px; color: var(--accent-blue);
+    cursor: pointer; text-transform: none; letter-spacing: 0;
+    font-weight: 500;
+  }
+  .side-card h5 .edit-link:hover { text-decoration: underline; }
+  .side-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .side-empty { font-size: 12px; color: var(--text-muted); font-style: italic; }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin-top: 8px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .timeline-event {
+    position: relative;
+    margin-bottom: 16px;
+    font-size: 13px;
+    animation: fadeIn 0.3s ease;
+  }
+  .timeline-event:last-child { margin-bottom: 0; }
+  .timeline-dot {
+    position: absolute;
+    left: -28px; top: 2px;
+    width: 24px; height: 24px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--bg-tertiary);
+    border: 2px solid var(--bg-primary);
+    font-size: 11px;
+  }
+  .timeline-dot.created { background: var(--accent-blue-bg); color: var(--accent-blue); }
+  .timeline-dot.closed { background: var(--accent-purple-bg); color: var(--accent-purple); }
+  .timeline-dot.reopened { background: var(--accent-green-bg); color: var(--accent-green); }
+  .timeline-dot.assigned, .timeline-dot.unassigned { background: var(--accent-orange-bg); color: var(--accent-orange); }
+  .timeline-dot.labeled, .timeline-dot.unlabeled { background: var(--accent-yellow); color: #000; }
+  .timeline-dot.commented { background: var(--bg-tertiary); color: var(--text-primary); }
+  .timeline-dot.milestoned, .timeline-dot.demilestoned { background: var(--accent-blue-bg); color: var(--accent-blue); }
+  .timeline-dot.renamed { background: var(--bg-tertiary); color: var(--text-secondary); }
+  .timeline-dot.cross-referenced, .timeline-dot.referenced { background: var(--bg-tertiary); color: var(--text-secondary); }
+  .timeline-content {
+    display: flex; align-items: flex-start; gap: 8px;
+    flex-wrap: wrap;
+    line-height: 1.5;
+  }
+  .timeline-actor {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .timeline-actor img {
+    width: 18px; height: 18px; border-radius: 50%;
+    vertical-align: -4px; margin-right: 4px;
+  }
+  .timeline-text { color: var(--text-secondary); }
+  .timeline-time {
+    color: var(--text-muted); font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .timeline-label-chip {
+    display: inline-flex; align-items: center;
+    padding: 1px 8px; border-radius: 99px;
+    font-size: 11px; font-weight: 600;
+    margin: 0 2px;
+  }
+
+  /* Full comment inline in timeline */
+  .timeline-comment {
+    margin-top: 8px; margin-left: 0;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 10px 14px;
+    font-size: 13px; color: var(--text-primary);
+    line-height: 1.6;
+    white-space: pre-wrap; word-break: break-word;
+    max-height: 200px; overflow-y: auto;
+  }
+  .timeline-comment img { max-width: 100%; border-radius: 4px; margin: 4px 0; }
+
+  /* Drill-down modal (for stat clicks / today clicks) */
+  .drill-modal {
+    position: fixed; inset: 0;
+    z-index: 150;
+    background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-start; justify-content: center;
+    padding: 60px 20px 20px;
+    overflow-y: auto;
+  }
+  .drill-modal.active { display: flex; animation: fadeIn 0.2s ease; }
+  .drill-panel {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    width: 100%; max-width: 900px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+  .drill-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .drill-header h3 { font-size: 18px; font-weight: 700; flex: 1; }
+  .drill-header .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: var(--text-muted);
+    background: var(--bg-tertiary);
+    padding: 3px 10px; border-radius: 99px;
+  }
+  .drill-body {
+    padding: 16px 24px;
+    max-height: 70vh; overflow-y: auto;
+  }
+
+  /* Stat card clickable */
+  .stat-card.clickable { cursor: pointer; transition: all 0.15s; }
+  .stat-card.clickable:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(88,166,255,0.15);
+  }
+  .today-metric.clickable { cursor: pointer; border-radius: var(--radius); padding: 4px; margin: -4px; transition: background 0.15s; }
+  .today-metric.clickable:hover { background: var(--bg-tertiary); }
+
+  /* Trend range selector */
+  .trend-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .trend-header h3 { margin: 0; }
+  .range-select {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; padding: 5px 10px;
+    background: var(--bg-primary); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--text-secondary);
+    cursor: pointer; outline: none;
+  }
+  .range-select option { background: var(--bg-secondary); }
+
+  .issue-detail-header {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 18px; padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; color: var(--text-secondary);
+    align-items: center;
+  }
+  .issue-detail-header a { color: var(--accent-blue); text-decoration: none; }
+  .issue-detail-header .divider { color: var(--text-muted); }
+
+  .drawer-section { margin-bottom: 24px; }
+  .drawer-section h4 {
+    font-size: 12px; font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .issue-description {
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    font-size: 14px; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .issue-description img { max-width: 100%; border-radius: var(--radius); margin: 8px 0; }
+  .issue-description code {
+    background: var(--bg-tertiary); padding: 2px 6px;
+    border-radius: 4px; font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+  }
+  .issue-description pre {
+    background: var(--bg-tertiary); padding: 12px;
+    border-radius: var(--radius); overflow-x: auto;
+    margin: 8px 0;
+  }
+  .issue-description pre code { background: none; padding: 0; }
+  .issue-description a { color: var(--accent-blue); }
+
+  .meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .meta-item {
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px;
+  }
+  .meta-item .label {
+    font-size: 11px; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+  .meta-item .value { font-size: 13px; }
+  .assignee-chip, .label-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 99px;
+    font-size: 12px; margin: 2px;
+    background: var(--bg-tertiary); border: 1px solid var(--border);
+  }
+  .assignee-chip img { width: 16px; height: 16px; border-radius: 50%; }
+
+  /* Comments */
+  .comment {
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px; margin-bottom: 10px;
+  }
+  .comment-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .comment-header img {
+    width: 28px; height: 28px; border-radius: 50%;
+  }
+  .comment-header .author { font-weight: 600; font-size: 13px; }
+  .comment-header .time { font-size: 12px; color: var(--text-muted); margin-left: auto; }
+  .comment-body {
+    font-size: 14px; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .comment-body img { max-width: 100%; border-radius: var(--radius); margin: 8px 0; }
+
+  /* Comment form */
+  .comment-form {
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px;
+    margin-top: 16px;
+  }
+  .comment-form textarea {
+    width: 100%; min-height: 80px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; padding: 10px;
+    background: var(--bg-primary); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--text-primary);
+    outline: none; resize: vertical;
+  }
+  .comment-form textarea:focus { border-color: var(--accent-blue); }
+  .comment-form-actions {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 10px; gap: 10px; flex-wrap: wrap;
+  }
+  .drawer-actions {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-secondary);
+    flex-shrink: 0;
+  }
+
+  /* ─── Empty / Loading ─── */
+  .state-msg {
+    text-align: center; padding: 60px 20px;
+    color: var(--text-muted); font-size: 15px;
+    animation: fadeIn 0.4s ease;
+  }
+  .state-msg .icon { font-size: 40px; margin-bottom: 12px; display: block; }
+  .state-msg .sub { font-size: 13px; margin-top: 6px; }
+  .spinner {
+    width: 32px; height: 32px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent-blue);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 12px;
+  }
+
+  /* ─── Today strip ─── */
+  .today-strip {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: center;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: 18px;
+    animation: fadeIn 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .today-strip::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 0% 50%, var(--accent-blue-bg), transparent 60%);
+    pointer-events: none;
+  }
+  .today-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    color: var(--accent-blue);
+    text-transform: uppercase; letter-spacing: 1px;
+    position: relative;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .today-label .pulse-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent-green);
+    box-shadow: 0 0 0 0 rgba(63,185,80,0.6);
+    animation: pulse 2s infinite;
+  }
+  .today-date {
+    display: block;
+    font-size: 10px; color: var(--text-muted);
+    margin-top: 2px; letter-spacing: 0.5px;
+  }
+  .today-metrics {
+    display: flex; gap: 28px;
+    position: relative;
+    flex-wrap: wrap;
+  }
+  .today-metric {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .today-metric-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 15px;
+  }
+  .today-metric-icon.created { background: var(--accent-blue-bg); color: var(--accent-blue); }
+  .today-metric-icon.closed { background: var(--accent-purple-bg); color: var(--accent-purple); }
+  .today-metric-icon.commented { background: var(--accent-orange-bg); color: var(--accent-orange); }
+  .today-metric-icon.pr { background: var(--accent-green-bg); color: var(--accent-green); }
+  .today-metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; font-weight: 700;
+    line-height: 1;
+  }
+  .today-metric-label {
+    font-size: 10px; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+    margin-top: 3px;
+  }
+  .today-metric-delta {
+    font-size: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .today-metric-delta.up { color: var(--accent-green); }
+  .today-metric-delta.down { color: var(--accent-red); }
+  .today-refresh-wrap {
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: flex-end; gap: 4px;
+  }
+  .refresh-controls {
+    display: flex; gap: 6px; align-items: center;
+  }
+  .refresh-select {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; padding: 6px 10px;
+    background: var(--bg-primary); border: 1px solid var(--border);
+    border-radius: var(--radius); color: var(--text-secondary);
+    cursor: pointer; outline: none;
+  }
+  .refresh-select option { background: var(--bg-secondary); }
+  .refresh-btn {
+    width: 30px; height: 30px;
+    background: var(--bg-primary); border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-secondary); cursor: pointer;
+    display: grid; place-items: center;
+    transition: all 0.15s;
+  }
+  .refresh-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+  .refresh-btn.spinning svg { animation: spin 0.8s linear infinite; }
+  .refresh-btn svg { width: 14px; height: 14px; fill: currentColor; }
+  .last-refresh {
+    font-size: 10px; color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .auto-indicator {
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    background: var(--accent-green-bg);
+    color: var(--accent-green);
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    display: none;
+  }
+  .auto-indicator.active { display: inline-block; }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(63,185,80,0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(63,185,80,0); }
+    100% { box-shadow: 0 0 0 0 rgba(63,185,80,0); }
+  }
+
+  /* ─── Toast ─── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 18px;
+    box-shadow: var(--shadow);
+    z-index: 200;
+    font-size: 14px;
+    display: flex; align-items: center; gap: 8px;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.25s ease;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-color: rgba(63,185,80,0.3); color: var(--accent-green); }
+  .toast.error { border-color: rgba(248,81,73,0.3); color: var(--accent-red); }
+
+  .error-box {
+    background: var(--accent-red-bg);
+    border: 1px solid rgba(248,81,73,0.3);
+    border-radius: var(--radius);
+    padding: 12px 16px; margin-bottom: 16px;
+    color: var(--accent-red); font-size: 14px;
+    display: flex; align-items: center; gap: 8px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  /* ─── View sections ─── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* Activity heatmap */
+  .heatmap {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+  }
+  .heatmap-cell {
+    aspect-ratio: 1;
+    background: var(--bg-tertiary);
+    border-radius: 2px;
+    min-height: 14px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 900px) {
+    .drawer-body { grid-template-columns: 1fr; padding: 20px; }
+    .drawer-side { order: -1; }
+  }
+  @media (max-width: 720px) {
+    .issue-row { grid-template-columns: 24px 1fr; }
+    .issue-right { display: none; }
+    .meta-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-icon">
+      <svg viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+    </div>
+    <h1><span>GitHub</span> Control Center</h1>
+    <div class="repo-tag" id="repoTag"></div>
+    <div class="theme-switcher">
+      <button class="theme-btn" onclick="toggleThemeMenu(event)" title="Change theme">🎨</button>
+      <div class="theme-menu" id="themeMenu">
+        <div class="theme-option" data-theme="dark" onclick="setTheme('dark')">
+          <div class="theme-swatch" style="--sw-a:#0d1117;--sw-b:#21262d"></div>
+          <span>Dark (default)</span>
+          <span class="check">✓</span>
+        </div>
+        <div class="theme-option" data-theme="light" onclick="setTheme('light')">
+          <div class="theme-swatch" style="--sw-a:#ffffff;--sw-b:#eaeef2"></div>
+          <span>Light</span>
+          <span class="check">✓</span>
+        </div>
+        <div class="theme-option" data-theme="midnight" onclick="setTheme('midnight')">
+          <div class="theme-swatch" style="--sw-a:#0a0e27;--sw-b:#1c254d"></div>
+          <span>Midnight Blue</span>
+          <span class="check">✓</span>
+        </div>
+        <div class="theme-option" data-theme="solarized" onclick="setTheme('solarized')">
+          <div class="theme-swatch" style="--sw-a:#002b36;--sw-b:#0b4754"></div>
+          <span>Solarized</span>
+          <span class="check">✓</span>
+        </div>
+        <div class="theme-option" data-theme="dracula" onclick="setTheme('dracula')">
+          <div class="theme-swatch" style="--sw-a:#282a36;--sw-b:#44475a"></div>
+          <span>Dracula</span>
+          <span class="check">✓</span>
+        </div>
+        <div class="theme-option" data-theme="forest" onclick="setTheme('forest')">
+          <div class="theme-swatch" style="--sw-a:#0f1a14;--sw-b:#20362c"></div>
+          <span>Forest</span>
+          <span class="check">✓</span>
+        </div>
+        <div class="theme-option" data-theme="sepia" onclick="setTheme('sepia')">
+          <div class="theme-swatch" style="--sw-a:#f5ecd9;--sw-b:#c9b895"></div>
+          <span>Sepia (Paper)</span>
+          <span class="check">✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-bar">
+    <input type="text" id="repoInput" placeholder="owner/repo  (e.g. facebook/react)" spellcheck="false">
+    <input type="password" id="tokenInput" placeholder="GitHub token (saved in browser)">
+    <button class="btn btn-primary" id="fetchBtn" onclick="fetchAll()">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"/></svg>
+      Load Dashboard
+    </button>
+    <button class="btn btn-ghost" onclick="clearToken()" title="Clear saved token">🗑 Clear Token</button>
+    <div class="token-hint">Token is saved in your browser's localStorage. <a href="https://github.com/settings/tokens" target="_blank">Generate one →</a></div>
+  </div>
+
+  <!-- Error -->
+  <div id="errorBox" class="error-box" style="display:none"></div>
+
+  <!-- Today strip (live activity + auto-refresh) -->
+  <div class="today-strip" id="todayStrip" style="display:none">
+    <div>
+      <div class="today-label"><span class="pulse-dot"></span>Today <span class="auto-indicator" id="autoIndicator">Auto</span></div>
+      <div class="today-date" id="todayDate"></div>
+    </div>
+    <div class="today-metrics" id="todayMetrics"></div>
+    <div class="today-refresh-wrap">
+      <div class="refresh-controls">
+        <select class="refresh-select" id="refreshInterval" onchange="setAutoRefresh()">
+          <option value="0">Manual</option>
+          <option value="30">Every 30s</option>
+          <option value="60" selected>Every 1m</option>
+          <option value="300">Every 5m</option>
+          <option value="600">Every 10m</option>
+        </select>
+        <button class="refresh-btn" id="refreshBtn" onclick="manualRefresh()" title="Refresh now">
+          <svg viewBox="0 0 16 16"><path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"/></svg>
+        </button>
+      </div>
+      <div class="last-refresh" id="lastRefresh"></div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs" id="tabs" style="display:none">
+    <button class="tab active" onclick="switchTab('overview', this)">📊 Overview</button>
+    <button class="tab" onclick="switchTab('mine', this)">⭐ My Tickets <span class="tab-badge" id="mineTabBadge">0</span></button>
+    <button class="tab" onclick="switchTab('issues', this)">🐛 Issues <span class="tab-badge" id="issuesTabBadge">0</span></button>
+    <button class="tab" onclick="switchTab('assignees', this)">👥 Assignees</button>
+    <button class="tab" onclick="switchTab('reopened', this)">🔄 Reopened <span class="tab-badge" id="reopenedTabBadge">0</span></button>
+    <button class="tab" onclick="switchTab('prs', this)">⑂ Pull Requests <span class="tab-badge" id="prsTabBadge">0</span></button>
+    <button class="tab" onclick="switchTab('team', this)">👥 Team</button>
+    <button class="tab" onclick="switchTab('export', this)">⬇ Export</button>
+  </div>
+
+  <!-- Overview view -->
+  <div id="view-overview" class="view active">
+    <div id="overviewStats" class="stats-grid" style="display:none"></div>
+    <div id="overviewCharts" class="chart-row"></div>
+  </div>
+
+  <!-- My Tickets view -->
+  <div id="view-mine" class="view">
+    <div id="mineHeader"></div>
+    <div id="mineStats" class="stats-grid" style="display:none"></div>
+    <div id="mineTabs" style="display:none;gap:4px;border-bottom:1px solid var(--border);margin-bottom:16px;overflow-x:auto">
+      <button class="tab active" data-filter="all" onclick="setMineFilter('all', this)">All</button>
+      <button class="tab" data-filter="assigned" onclick="setMineFilter('assigned', this)">Assigned to me <span class="tab-badge" id="mineAssignedBadge">0</span></button>
+      <button class="tab" data-filter="created" onclick="setMineFilter('created', this)">Created by me <span class="tab-badge" id="mineCreatedBadge">0</span></button>
+      <button class="tab" data-filter="mentioned" onclick="setMineFilter('mentioned', this)">Mentioned <span class="tab-badge" id="mineMentionedBadge">0</span></button>
+      <button class="tab" data-filter="review" onclick="setMineFilter('review', this)">Review requested <span class="tab-badge" id="mineReviewBadge">0</span></button>
+    </div>
+    <div id="mineToolbar" class="toolbar" style="display:none">
+      <div class="search-box">
+        <svg fill="none" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="mineSearchInput" placeholder="Filter my tickets…" oninput="renderMineList()">
+      </div>
+      <select class="state-select" id="mineStateSelect" onchange="renderMineList()">
+        <option value="all">All states</option>
+        <option value="open" selected>Open only</option>
+        <option value="closed">Closed only</option>
+      </select>
+      <select class="sort-select" id="mineSortSelect" onchange="renderMineList()">
+        <option value="updated">Recently Updated</option>
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="priority">Priority (stale first)</option>
+      </select>
+    </div>
+    <div id="mineList"></div>
+  </div>
+
+  <!-- Issues view -->
+  <div id="view-issues" class="view">
+    <div id="issuesToolbar" class="toolbar" style="display:none">
+      <div class="search-box">
+        <svg fill="none" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Filter issues…" oninput="applyIssueFilters()">
+      </div>
+      <select class="state-select" id="stateSelect" onchange="applyIssueFilters()">
+        <option value="all">All states</option>
+        <option value="open" selected>Open only</option>
+        <option value="closed">Closed only</option>
+      </select>
+      <select class="state-select" id="dateRangeSelect" onchange="applyIssueFilters()" title="Filter by creation date">
+        <option value="all" selected>All time</option>
+        <option value="today">Today</option>
+        <option value="2d">Last 2 days</option>
+        <option value="7d">Last 7 days</option>
+        <option value="15d">Last 15 days</option>
+        <option value="30d">Last 30 days</option>
+        <option value="90d">Last 90 days</option>
+      </select>
+      <select class="state-select" id="severitySelect" onchange="applyIssueFilters()" title="Filter by severity">
+        <option value="all">All severities</option>
+        <option value="P1">P1 (Critical)</option>
+        <option value="P2">P2 (High)</option>
+        <option value="P3">P3 (Medium)</option>
+        <option value="P4">P4 (Low)</option>
+        <option value="none">No severity</option>
+      </select>
+      <select class="sort-select" id="sortSelect" onchange="applyIssueFilters()">
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="comments">Most Comments</option>
+        <option value="updated">Recently Updated</option>
+      </select>
+    </div>
+    <div id="labelFilters" style="display:none;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius)"></div>
+    <div id="issuesList"></div>
+    <div id="issuesPagination" class="pagination" style="display:none"></div>
+  </div>
+
+  <!-- Assignees view -->
+  <div id="view-assignees" class="view">
+    <div id="assigneesControls" style="display:none;margin-bottom:16px;gap:10px;flex-wrap:wrap;align-items:center">
+      <div class="search-box" style="flex:1;min-width:200px;max-width:320px">
+        <svg fill="none" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="assigneesSearch" placeholder="Search person…" oninput="renderAssigneesView()">
+      </div>
+      <select class="state-select" id="assigneesLabelFilter" onchange="renderAssigneesView()" title="Filter by label">
+        <option value="all">All issues</option>
+      </select>
+      <select class="state-select" id="assigneesSort" onchange="renderAssigneesView()">
+        <option value="open" selected>Most open</option>
+        <option value="total">Most total</option>
+        <option value="resolved">Most resolved</option>
+        <option value="stale">Most stale</option>
+        <option value="speed">Fastest resolver</option>
+      </select>
+      <button class="btn btn-ghost" onclick="exportAssigneeReport()" style="font-size:12px;padding:8px 14px">⬇ Export Report</button>
+    </div>
+    <div id="assigneesContent"></div>
+  </div>
+
+  <!-- Reopened view -->
+  <div id="view-reopened" class="view">
+    <div id="reopenedContent"></div>
+  </div>
+
+  <!-- PRs view -->
+  <div id="view-prs" class="view">
+    <div id="prStats" class="stats-grid"></div>
+    <div id="prCharts" class="chart-row"></div>
+    <div id="prsList"></div>
+  </div>
+
+  <!-- Team view -->
+  <div id="view-team" class="view">
+    <div id="teamCharts"></div>
+  </div>
+
+  <!-- Export view -->
+  <div id="view-export" class="view">
+    <div class="chart-card">
+      <h3>Export Data</h3>
+      <p style="color:var(--text-secondary);font-size:14px;margin-bottom:16px">Download your repo data for reporting, backups, or analysis in Excel/Google Sheets.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="exportCSV('issues')">⬇ Issues (CSV)</button>
+        <button class="btn btn-primary" onclick="exportCSV('prs')">⬇ Pull Requests (CSV)</button>
+        <button class="btn btn-ghost" onclick="exportJSON('issues')">⬇ Issues (JSON)</button>
+        <button class="btn btn-ghost" onclick="exportJSON('prs')">⬇ PRs (JSON)</button>
+        <button class="btn btn-ghost" onclick="exportTeamReport()">⬇ Team Report (CSV)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Drill-down modal (stat cards + today metrics) -->
+<div class="drill-modal" id="drillModal" onclick="if(event.target===this)closeDrill()">
+  <div class="drill-panel">
+    <div class="drill-header">
+      <h3 id="drillTitle">—</h3>
+      <span class="count" id="drillCount">0</span>
+      <button class="drawer-close" onclick="closeDrill()">✕</button>
+    </div>
+    <div class="drill-body" id="drillBody"></div>
+  </div>
+</div>
+
+<!-- Drawer -->
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    <div class="drawer-title">
+      <h2 id="drawerTitle">Loading…</h2>
+    </div>
+    <span id="drawerState" class="state-badge open">Open</span>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-actions" id="drawerActions" style="display:none"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+    STATE
+   ════════════════════════════════════════════════════════════════ */
+let state = {
+  repo: '',
+  token: '',
+  issues: [],         // All issues (no PRs)
+  prs: [],            // All PRs
+  allItems: [],       // Issues + PRs (raw)
+  currentIssue: null,
+  currentUser: null,
+  filters: {
+    state: 'open',
+    label: 'all',
+    search: '',
+    sort: 'newest',
+    dateRange: 'all',
+    severity: 'all'
+  },
+  currentPage: 1,
+  perPage: 25,
+  mineFilter: 'all',
+  mineMentioned: new Set(),  // cached issue numbers where user is mentioned (body or comments)
+  mineReviewRequested: new Set(),  // PR numbers where user is review-requested
+  // Today + auto-refresh
+  lastSnapshot: null,       // { created, closed, commented } from previous refresh
+  refreshTimer: null,
+  refreshIntervalSec: 60,
+  lastRefreshAt: null,
+  isRefreshing: false
+};
+
+/* ════════════════════════════════════════════════════════════════
+    INIT: restore saved token + repo
+   ════════════════════════════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  const savedToken = localStorage.getItem('gh_token');
+  const savedRepo = localStorage.getItem('gh_repo');
+  const savedRefresh = localStorage.getItem('gh_refresh_interval');
+  const savedTheme = localStorage.getItem('gh_theme') || 'dark';
+  if (savedToken) document.getElementById('tokenInput').value = savedToken;
+  if (savedRepo) document.getElementById('repoInput').value = savedRepo;
+  if (savedRefresh !== null) document.getElementById('refreshInterval').value = savedRefresh;
+  setTheme(savedTheme, true);
+
+  document.getElementById('repoInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') fetchAll();
+  });
+
+  // Close theme menu when clicking outside
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.theme-switcher')) {
+      document.getElementById('themeMenu').classList.remove('open');
+    }
+  });
+});
+
+function toggleThemeMenu(e) {
+  e.stopPropagation();
+  document.getElementById('themeMenu').classList.toggle('open');
+}
+
+function setTheme(theme, silent) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('gh_theme', theme);
+
+  // Update active check
+  document.querySelectorAll('.theme-option').forEach(o => {
+    o.classList.toggle('active', o.dataset.theme === theme);
+  });
+
+  if (!silent) {
+    document.getElementById('themeMenu').classList.remove('open');
+    const names = {
+      dark: 'Dark', light: 'Light', midnight: 'Midnight Blue',
+      solarized: 'Solarized', dracula: 'Dracula', forest: 'Forest', sepia: 'Sepia'
+    };
+    showToast(`Theme: ${names[theme] || theme}`, 'success');
+  }
+}
+
+function clearToken() {
+  localStorage.removeItem('gh_token');
+  document.getElementById('tokenInput').value = '';
+  showToast('Token cleared', 'success');
+}
+
+/* ════════════════════════════════════════════════════════════════
+    GITHUB API WRAPPER
+   ════════════════════════════════════════════════════════════════ */
+async function gh(path, options = {}) {
+  const headers = {
+    'Accept': 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    ...(options.headers || {})
+  };
+  if (state.token) headers['Authorization'] = `Bearer ${state.token}`;
+
+  const url = path.startsWith('http') ? path : `https://api.github.com${path}`;
+  const res = await fetch(url, { ...options, headers });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message || `HTTP ${res.status}`);
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+/* ════════════════════════════════════════════════════════════════
+    MAIN FETCH
+   ════════════════════════════════════════════════════════════════ */
+async function fetchAll(silent = false) {
+  const repo = document.getElementById('repoInput').value.trim();
+  const token = document.getElementById('tokenInput').value.trim();
+  const btn = document.getElementById('fetchBtn');
+  const refreshBtn = document.getElementById('refreshBtn');
+
+  if (!repo || !repo.includes('/')) {
+    if (!silent) showError('Enter a valid repo in owner/repo format');
+    return;
+  }
+  hideError();
+
+  state.repo = repo;
+  state.token = token;
+  state.isRefreshing = true;
+
+  if (token) localStorage.setItem('gh_token', token);
+  localStorage.setItem('gh_repo', repo);
+
+  if (!silent) {
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner" style="width:14px;height:14px;margin:0;border-width:2px"></div> Loading…';
+    document.getElementById('overviewStats').style.display = 'none';
+    document.getElementById('overviewCharts').innerHTML = '<div class="state-msg"><div class="spinner"></div>Fetching repository data…<div class="sub">Issues, PRs, contributors, and metrics</div></div>';
+  } else {
+    refreshBtn.classList.add('spinning');
+  }
+
+  try {
+    if (!state.currentUser) {
+      try { state.currentUser = await gh('/user'); } catch (e) { state.currentUser = null; }
+    }
+
+    const newItems = [];
+    let page = 1;
+    while (page <= 15) {
+      const data = await gh(`/repos/${repo}/issues?state=all&per_page=100&page=${page}&sort=created&direction=desc`);
+      if (!data.length) break;
+      newItems.push(...data);
+      if (data.length < 100) break;
+      page++;
+    }
+
+    state.allItems = newItems;
+    state.issues = state.allItems.filter(i => !i.pull_request);
+    state.prs = state.allItems.filter(i => i.pull_request);
+
+    // PR details (only first load, cached afterwards to avoid rate-limit blow on refresh)
+    if (!silent) {
+      const prDetailPromises = state.prs.slice(0, 50).map(pr =>
+        gh(`/repos/${repo}/pulls/${pr.number}`).catch(() => null)
+      );
+      const prDetails = await Promise.all(prDetailPromises);
+      prDetails.forEach((detail, i) => {
+        if (detail) Object.assign(state.prs[i], {
+          merged: detail.merged,
+          merged_at: detail.merged_at,
+          draft: detail.draft,
+          additions: detail.additions,
+          deletions: detail.deletions,
+          changed_files: detail.changed_files,
+          base_branch: detail.base?.ref,
+          head_branch: detail.head?.ref,
+          mergeable_state: detail.mergeable_state
+        });
+      });
+    }
+
+    document.getElementById('repoTag').textContent = repo;
+    document.getElementById('repoTag').style.display = 'inline';
+    document.getElementById('todayStrip').style.display = 'grid';
+    document.getElementById('tabs').style.display = 'flex';
+    document.getElementById('issuesTabBadge').textContent = state.issues.length;
+    document.getElementById('prsTabBadge').textContent = state.prs.length;
+
+    // Compute "my tickets" badge (assigned + created + review requested)
+    updateMineBadge();
+
+    // Fetch review-requested PRs for current user (background, non-blocking)
+    if (state.currentUser && !silent) {
+      fetchReviewRequested().catch(() => {});
+    }
+
+    state.lastRefreshAt = new Date();
+    renderTodayStrip();
+
+    // Re-render whichever view is currently active (so auto-refresh updates visible data)
+    const activeView = document.querySelector('.view.active')?.id;
+    if (activeView === 'view-overview') renderOverview();
+    else if (activeView === 'view-issues') applyIssueFilters();
+    else if (activeView === 'view-prs') renderPRsView();
+    else if (activeView === 'view-team') renderTeamView();
+    else renderOverview();
+
+    // Start auto-refresh on first load
+    if (!silent) setAutoRefresh();
+
+  } catch (err) {
+    if (!silent) {
+      showError(`Failed: ${err.message}`);
+      document.getElementById('overviewCharts').innerHTML = '';
+    } else {
+      showToast('Auto-refresh failed: ' + err.message, 'error');
+    }
+  } finally {
+    state.isRefreshing = false;
+    if (!silent) {
+      btn.disabled = false;
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z"/></svg> Load Dashboard';
+    } else {
+      refreshBtn.classList.remove('spinning');
+    }
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+    AUTO-REFRESH
+   ════════════════════════════════════════════════════════════════ */
+function setAutoRefresh() {
+  const sec = parseInt(document.getElementById('refreshInterval').value, 10);
+  localStorage.setItem('gh_refresh_interval', sec);
+  state.refreshIntervalSec = sec;
+
+  if (state.refreshTimer) { clearInterval(state.refreshTimer); state.refreshTimer = null; }
+
+  const indicator = document.getElementById('autoIndicator');
+  if (sec > 0) {
+    indicator.classList.add('active');
+    indicator.textContent = `Auto · ${sec < 60 ? sec+'s' : (sec/60)+'m'}`;
+    state.refreshTimer = setInterval(() => {
+      if (!state.isRefreshing && !document.hidden) fetchAll(true);
+    }, sec * 1000);
+  } else {
+    indicator.classList.remove('active');
+  }
+}
+
+function manualRefresh() {
+  if (state.isRefreshing) return;
+  if (!state.repo) { showToast('Load a repo first', 'error'); return; }
+  fetchAll(true);
+}
+
+/* Pause auto-refresh when tab hidden, resume on focus */
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && state.refreshIntervalSec > 0 && state.repo) {
+    const secondsSince = state.lastRefreshAt ? (Date.now() - state.lastRefreshAt) / 1000 : Infinity;
+    if (secondsSince > state.refreshIntervalSec) fetchAll(true);
+  }
+});
+
+/* ════════════════════════════════════════════════════════════════
+    TODAY STRIP (live activity counters)
+   ════════════════════════════════════════════════════════════════ */
+function renderTodayStrip() {
+  const now = new Date();
+  const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+
+  // Today's counts
+  const createdToday = state.issues.filter(i => new Date(i.created_at).getTime() >= startOfDay).length;
+  const closedToday = state.issues.filter(i => i.closed_at && new Date(i.closed_at).getTime() >= startOfDay).length;
+  const prsToday = state.prs.filter(p => new Date(p.created_at).getTime() >= startOfDay).length;
+  const updatedToday = state.allItems.filter(i => new Date(i.updated_at).getTime() >= startOfDay).length;
+
+  // Delta vs previous snapshot (for auto-refresh "new since last check")
+  let deltaCreated = null, deltaClosed = null;
+  if (state.lastSnapshot) {
+    deltaCreated = createdToday - state.lastSnapshot.created;
+    deltaClosed = closedToday - state.lastSnapshot.closed;
+  }
+  state.lastSnapshot = { created: createdToday, closed: closedToday, updated: updatedToday };
+
+  // Date display
+  const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  document.getElementById('todayDate').textContent = dateStr;
+
+  const deltaChip = (n) => {
+    if (n === null || n === 0) return '';
+    const cls = n > 0 ? 'up' : 'down';
+    const sign = n > 0 ? '+' : '';
+    return `<div class="today-metric-delta ${cls}">${sign}${n} new</div>`;
+  };
+
+  document.getElementById('todayMetrics').innerHTML = `
+    <div class="today-metric clickable" onclick="drillDown('today_created')">
+      <div class="today-metric-icon created">＋</div>
+      <div>
+        <div class="today-metric-value">${createdToday}</div>
+        <div class="today-metric-label">Created</div>
+        ${deltaChip(deltaCreated)}
+      </div>
+    </div>
+    <div class="today-metric clickable" onclick="drillDown('today_closed')">
+      <div class="today-metric-icon closed">✓</div>
+      <div>
+        <div class="today-metric-value">${closedToday}</div>
+        <div class="today-metric-label">Closed</div>
+        ${deltaChip(deltaClosed)}
+      </div>
+    </div>
+    <div class="today-metric clickable" onclick="drillDown('today_prs')">
+      <div class="today-metric-icon pr">⑂</div>
+      <div>
+        <div class="today-metric-value">${prsToday}</div>
+        <div class="today-metric-label">New PRs</div>
+      </div>
+    </div>
+    <div class="today-metric clickable" onclick="drillDown('today_active')">
+      <div class="today-metric-icon commented">↻</div>
+      <div>
+        <div class="today-metric-value">${updatedToday}</div>
+        <div class="today-metric-label">Active Today</div>
+      </div>
+    </div>
+  `;
+
+  updateLastRefreshLabel();
+}
+
+/* ════════════════════════════════════════════════════════════════
+    DRILL-DOWN MODAL
+   ════════════════════════════════════════════════════════════════ */
+function drillDown(type) {
+  const now = Date.now();
+  const startOfDay = new Date(); startOfDay.setHours(0,0,0,0);
+  const startMs = startOfDay.getTime();
+
+  let items = [];
+  let title = '';
+  let showActions = false;
+
+  switch (type) {
+    case 'total':
+      items = [...state.issues];
+      title = 'All Issues';
+      break;
+    case 'open':
+      items = state.issues.filter(i => i.state === 'open');
+      title = 'Open Issues';
+      break;
+    case 'closed':
+      items = state.issues.filter(i => i.state === 'closed');
+      title = 'Closed Issues';
+      break;
+    case 'pr_open':
+      items = state.prs.filter(p => p.state === 'open');
+      title = 'Open Pull Requests';
+      break;
+    case 'pr_merged':
+      items = state.prs.filter(p => p.merged);
+      title = 'Merged Pull Requests';
+      break;
+    case 'stale':
+      items = state.issues.filter(i => {
+        if (i.state !== 'open') return false;
+        const daysSince = (now - new Date(i.updated_at)) / 86400000;
+        return daysSince > 30;
+      });
+      title = 'Stale Issues (no update in 30+ days)';
+      break;
+    case 'unassigned':
+      items = state.issues.filter(i => i.state === 'open' && (!i.assignees || !i.assignees.length));
+      title = 'Unassigned Open Issues';
+      showActions = true;
+      break;
+    case 'today_created':
+      items = state.issues.filter(i => new Date(i.created_at).getTime() >= startMs);
+      title = `Issues Created Today (${startOfDay.toLocaleDateString()})`;
+      break;
+    case 'today_closed':
+      items = state.issues.filter(i => i.closed_at && new Date(i.closed_at).getTime() >= startMs);
+      title = `Issues Closed Today (${startOfDay.toLocaleDateString()})`;
+      break;
+    case 'today_prs':
+      items = state.prs.filter(p => new Date(p.created_at).getTime() >= startMs);
+      title = `Pull Requests Created Today`;
+      break;
+    case 'today_active':
+      items = state.allItems.filter(i => new Date(i.updated_at).getTime() >= startMs);
+      title = `Active Today (created, updated, or commented)`;
+      break;
+  }
+
+  // Sort: most recent activity first
+  items.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+
+  document.getElementById('drillTitle').textContent = title;
+  document.getElementById('drillCount').textContent = items.length;
+
+  const body = document.getElementById('drillBody');
+  if (!items.length) {
+    body.innerHTML = '<div class="state-msg"><span class="icon">📭</span>Nothing to show here</div>';
+  } else {
+    body.innerHTML = items.map(i => {
+      const isOpen = i.state === 'open';
+      const isPR = !!i.pull_request;
+      const stateIcon = isOpen
+        ? `<svg width="16" height="16" viewBox="0 0 16 16" fill="${isPR ? 'var(--accent-green)' : 'var(--accent-green)'}"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg>`
+        : `<svg width="16" height="16" viewBox="0 0 16 16" fill="var(--accent-purple)"><path d="M11.28 6.78a.75.75 0 0 0-1.06-1.06L7.25 8.69 5.78 7.22a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l3.5-3.5Z"/><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0Zm-1.5 0a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0Z"/></svg>`;
+
+      const labels = (i.labels || []).slice(0, 4).map(l => {
+        const bg = `#${l.color}`;
+        return `<span class="label-tag" style="background:${bg}33;color:${bg};border:1px solid ${bg}55">${escHtml(l.name)}</span>`;
+      }).join('');
+
+      const assigneesHtml = (i.assignees||[]).length
+        ? (i.assignees||[]).slice(0,3).map(a => `<img src="${a.avatar_url}&s=40" style="width:22px;height:22px;border-radius:50%;margin-left:-6px;border:2px solid var(--bg-primary)" title="${escHtml(a.login)}">`).join('')
+        : `<span style="color:var(--text-muted);font-size:12px;font-style:italic">Unassigned</span>`;
+
+      const daysSinceUpdate = Math.floor((now - new Date(i.updated_at)) / 86400000);
+      const ageStr = daysSinceUpdate > 30
+        ? `<span style="color:var(--accent-red);font-weight:600">${daysSinceUpdate}d stale</span>`
+        : '';
+
+      return `
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 10px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s" onmouseover="this.style.background='var(--bg-secondary)'" onmouseout="this.style.background='transparent'" onclick="closeDrill();openIssue(${i.number})">
+          <div style="width:20px">${stateIcon}</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;font-size:14px">
+              <span style="font-family:JetBrains Mono,monospace;color:var(--text-muted);font-weight:400">#${i.number}</span>
+              ${escHtml(i.title)}
+              ${labels ? `<span style="margin-left:6px">${labels}</span>` : ''}
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px">
+              by ${escHtml(i.user?.login)} · opened ${relativeTime(i.created_at)} · updated ${relativeTime(i.updated_at)} ${ageStr ? '· '+ageStr : ''}
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;white-space:nowrap">
+            ${assigneesHtml}
+            ${showActions ? `<button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="event.stopPropagation();quickAssign(${i.number})">＋ Assign</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('drillModal').classList.add('active');
+}
+
+function closeDrill() {
+  document.getElementById('drillModal').classList.remove('active');
+}
+
+async function quickAssign(issueNumber) {
+  const input = prompt('GitHub usernames (comma-separated):', '');
+  if (!input) return;
+  const assignees = input.split(',').map(s => s.trim()).filter(Boolean);
+
+  try {
+    const updated = await gh(`/repos/${state.repo}/issues/${issueNumber}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ assignees })
+    });
+    // Update local state
+    const idx = state.allItems.findIndex(i => i.number === issueNumber);
+    if (idx >= 0) state.allItems[idx].assignees = updated.assignees;
+    state.issues = state.allItems.filter(i => !i.pull_request);
+    state.prs = state.allItems.filter(i => i.pull_request);
+
+    showToast(`Assigned to ${assignees.join(', ')}`, 'success');
+    drillDown('unassigned'); // refresh view
+    renderOverview();
+  } catch (e) {
+    showToast('Failed: ' + e.message, 'error');
+  }
+}
+
+function updateLastRefreshLabel() {
+  const el = document.getElementById('lastRefresh');
+  if (!state.lastRefreshAt) { el.textContent = ''; return; }
+  const sec = Math.floor((Date.now() - state.lastRefreshAt) / 1000);
+  if (sec < 5) el.textContent = 'Updated just now';
+  else if (sec < 60) el.textContent = `Updated ${sec}s ago`;
+  else if (sec < 3600) el.textContent = `Updated ${Math.floor(sec/60)}m ago`;
+  else el.textContent = `Updated ${Math.floor(sec/3600)}h ago`;
+}
+
+/* Tick the "updated Xs ago" label every 5 seconds */
+setInterval(() => {
+  if (state.lastRefreshAt) updateLastRefreshLabel();
+}, 5000);
+
+/* ════════════════════════════════════════════════════════════════
+    TAB SWITCHING
+   ════════════════════════════════════════════════════════════════ */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tabs > .tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+
+  if (name === 'issues') renderIssuesView();
+  else if (name === 'prs') renderPRsView();
+  else if (name === 'team') renderTeamView();
+  else if (name === 'mine') renderMineView();
+  else if (name === 'assignees') renderAssigneesView();
+  else if (name === 'reopened') renderReopenedView();
+  else if (name === 'overview') renderOverview();
+}
+
+/* ════════════════════════════════════════════════════════════════
+    OVERVIEW RENDERING
+   ════════════════════════════════════════════════════════════════ */
+function renderOverview() {
+  const open = state.issues.filter(i => i.state === 'open').length;
+  const closed = state.issues.filter(i => i.state === 'closed').length;
+  const prOpen = state.prs.filter(p => p.state === 'open').length;
+  const prMerged = state.prs.filter(p => p.merged).length;
+  const prClosed = state.prs.filter(p => p.state === 'closed' && !p.merged).length;
+
+  // Avg time to close
+  const closedIssues = state.issues.filter(i => i.state === 'closed' && i.closed_at);
+  const avgClose = closedIssues.length
+    ? closedIssues.reduce((sum, i) => sum + (new Date(i.closed_at) - new Date(i.created_at)), 0) / closedIssues.length / 86400000
+    : 0;
+
+  // Stale issues (open > 30 days with no update)
+  const stale = state.issues.filter(i => {
+    if (i.state !== 'open') return false;
+    const daysSince = (Date.now() - new Date(i.updated_at)) / 86400000;
+    return daysSince > 30;
+  }).length;
+
+  // Unassigned open
+  const unassigned = state.issues.filter(i => i.state === 'open' && (!i.assignees || !i.assignees.length)).length;
+
+  document.getElementById('overviewStats').innerHTML = `
+    <div class="stat-card clickable" onclick="drillDown('total')"><div class="stat-icon total">⊞</div><div><div class="stat-label">Total Issues</div><div class="stat-value">${state.issues.length}</div></div></div>
+    <div class="stat-card clickable" onclick="drillDown('open')"><div class="stat-icon open">●</div><div><div class="stat-label">Open Issues</div><div class="stat-value">${open}</div></div></div>
+    <div class="stat-card clickable" onclick="drillDown('closed')"><div class="stat-icon closed">✓</div><div><div class="stat-label">Closed Issues</div><div class="stat-value">${closed}</div></div></div>
+    <div class="stat-card clickable" onclick="drillDown('pr_open')"><div class="stat-icon pr">⑂</div><div><div class="stat-label">Open PRs</div><div class="stat-value">${prOpen}</div></div></div>
+    <div class="stat-card clickable" onclick="drillDown('pr_merged')"><div class="stat-icon pr">✓</div><div><div class="stat-label">Merged PRs</div><div class="stat-value">${prMerged}</div></div></div>
+    <div class="stat-card"><div class="stat-icon warn">⏱</div><div><div class="stat-label">Avg Close Time</div><div class="stat-value">${avgClose.toFixed(1)}<span style="font-size:14px;color:var(--text-muted)">d</span></div></div></div>
+    <div class="stat-card clickable" onclick="drillDown('stale')"><div class="stat-icon danger">⚠</div><div><div class="stat-label">Stale (30d+)</div><div class="stat-value">${stale}</div></div></div>
+    <div class="stat-card clickable" onclick="drillDown('unassigned')"><div class="stat-icon warn">?</div><div><div class="stat-label">Unassigned</div><div class="stat-value">${unassigned}</div></div></div>
+  `;
+  document.getElementById('overviewStats').style.display = 'grid';
+
+  // Charts
+  document.getElementById('overviewCharts').innerHTML = `
+    <div class="chart-card">
+      <h3>Top Labels</h3>
+      <div id="labelChart"></div>
+    </div>
+    <div class="chart-card">
+      <div class="trend-header">
+        <h3>Issues Created Over Time</h3>
+        <select class="range-select" id="trendRange" onchange="renderTrendChart()">
+          <option value="today">Today (by hour)</option>
+          <option value="2d">Last 2 days</option>
+          <option value="7d" selected>Last 7 days</option>
+          <option value="30d">Last 30 days</option>
+          <option value="12w">Last 12 weeks</option>
+          <option value="6m">Last 6 months</option>
+        </select>
+      </div>
+      <div id="trendChart"></div>
+    </div>
+    <div class="chart-card">
+      <h3>Top Contributors</h3>
+      <div id="contribChart"></div>
+    </div>
+    <div class="chart-card">
+      <h3>State Distribution</h3>
+      <div id="stateChart"></div>
+    </div>
+  `;
+
+  renderLabelChart();
+  // Restore saved range
+  const savedRange = localStorage.getItem('gh_trend_range');
+  if (savedRange) document.getElementById('trendRange').value = savedRange;
+  renderTrendChart();
+  renderContribChart();
+  renderStateChart();
+}
+
+function renderLabelChart() {
+  const labels = {};
+  state.issues.forEach(i => (i.labels || []).forEach(l => {
+    labels[l.name] = (labels[l.name] || 0) + 1;
+  }));
+  const sorted = Object.entries(labels).sort((a,b) => b[1] - a[1]).slice(0, 8);
+  const max = sorted[0]?.[1] || 1;
+
+  document.getElementById('labelChart').innerHTML = sorted.map(([name, count]) => `
+    <div class="bar-row">
+      <div class="bar-label" title="${escHtml(name)}">${escHtml(name)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${count/max*100}%"></div></div>
+      <div class="bar-count">${count}</div>
+    </div>
+  `).join('') || '<div style="color:var(--text-muted);font-size:13px">No labels</div>';
+}
+
+function renderTrendChart() {
+  const rangeEl = document.getElementById('trendRange');
+  const range = rangeEl ? rangeEl.value : '7d';
+  if (rangeEl) localStorage.setItem('gh_trend_range', range);
+
+  // Bucket config: {bucketSize in ms, bucketCount, labelFn}
+  const now = Date.now();
+  let buckets, bucketCount, bucketSizeMs, startTime, labelFn;
+
+  if (range === 'today') {
+    // 24 hours, 1-hour buckets
+    bucketCount = 24;
+    bucketSizeMs = 3600 * 1000;
+    startTime = new Date(); startTime.setHours(0,0,0,0); startTime = startTime.getTime();
+    labelFn = (i) => i % 6 === 0 ? `${i}h` : '';
+  } else if (range === '2d') {
+    // 48 hours, 3-hour buckets
+    bucketCount = 16;
+    bucketSizeMs = 3 * 3600 * 1000;
+    startTime = now - bucketCount * bucketSizeMs;
+    labelFn = (i) => i % 4 === 0 ? `${Math.floor((bucketCount-1-i)*3/24)}d` : '';
+  } else if (range === '7d') {
+    bucketCount = 7;
+    bucketSizeMs = 86400 * 1000;
+    startTime = new Date(); startTime.setHours(0,0,0,0); startTime = startTime.getTime() - 6 * 86400000;
+    labelFn = (i) => {
+      const d = new Date(startTime + i * 86400000);
+      return d.toLocaleDateString('en-US', {weekday:'short'}).slice(0,3);
+    };
+  } else if (range === '30d') {
+    bucketCount = 30;
+    bucketSizeMs = 86400 * 1000;
+    startTime = new Date(); startTime.setHours(0,0,0,0); startTime = startTime.getTime() - 29 * 86400000;
+    labelFn = (i) => i % 5 === 0 ? `${30-i}d` : '';
+  } else if (range === '12w') {
+    bucketCount = 12;
+    bucketSizeMs = 7 * 86400 * 1000;
+    startTime = now - 12 * 7 * 86400000;
+    labelFn = (i) => i % 2 === 0 ? `${12-i}w` : '';
+  } else {
+    // 6m: 26 weeks, weekly buckets
+    bucketCount = 26;
+    bucketSizeMs = 7 * 86400 * 1000;
+    startTime = now - 26 * 7 * 86400000;
+    labelFn = (i) => i % 4 === 0 ? `${Math.floor((26-i)/4)}mo` : '';
+  }
+
+  const createdBuckets = new Array(bucketCount).fill(0);
+  const closedBuckets = new Array(bucketCount).fill(0);
+  state.issues.forEach(i => {
+    const c = new Date(i.created_at).getTime();
+    if (c >= startTime) {
+      const idx = Math.floor((c - startTime) / bucketSizeMs);
+      if (idx >= 0 && idx < bucketCount) createdBuckets[idx]++;
+    }
+    if (i.closed_at) {
+      const cl = new Date(i.closed_at).getTime();
+      if (cl >= startTime) {
+        const idx = Math.floor((cl - startTime) / bucketSizeMs);
+        if (idx >= 0 && idx < bucketCount) closedBuckets[idx]++;
+      }
+    }
+  });
+
+  const max = Math.max(...createdBuckets, ...closedBuckets, 1);
+
+  document.getElementById('trendChart').innerHTML = `
+    <div style="display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:4px;padding:0 4px">
+      ${createdBuckets.map((c, i) => {
+        const cl = closedBuckets[i];
+        return `
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;min-width:0" title="Created: ${c} · Closed: ${cl}">
+            <div style="flex:1;width:100%;display:flex;align-items:flex-end;gap:2px">
+              <div style="flex:1;background:var(--accent-blue);height:${c/max*100}%;border-radius:2px 2px 0 0;min-height:${c>0?'2px':'0'}"></div>
+              <div style="flex:1;background:var(--accent-purple);height:${cl/max*100}%;border-radius:2px 2px 0 0;min-height:${cl>0?'2px':'0'}"></div>
+            </div>
+            <div style="font-size:9px;color:var(--text-muted);font-family:JetBrains Mono,monospace;min-height:12px">${labelFn(i)}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:11px">
+      <div style="display:flex;gap:12px">
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:var(--accent-blue);border-radius:2px"></span><span style="color:var(--text-secondary)">Created: <strong style="color:var(--text-primary)">${createdBuckets.reduce((a,b)=>a+b,0)}</strong></span></span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:var(--accent-purple);border-radius:2px"></span><span style="color:var(--text-secondary)">Closed: <strong style="color:var(--text-primary)">${closedBuckets.reduce((a,b)=>a+b,0)}</strong></span></span>
+      </div>
+      <span style="color:var(--text-muted);font-family:JetBrains Mono,monospace">Net: ${(createdBuckets.reduce((a,b)=>a+b,0) - closedBuckets.reduce((a,b)=>a+b,0)) >= 0 ? '+' : ''}${createdBuckets.reduce((a,b)=>a+b,0) - closedBuckets.reduce((a,b)=>a+b,0)}</span>
+    </div>
+  `;
+}
+
+function renderContribChart() {
+  const users = {};
+  state.issues.forEach(i => {
+    const u = i.user?.login;
+    if (!u) return;
+    if (!users[u]) users[u] = { open: 0, closed: 0, avatar: i.user.avatar_url };
+    if (i.state === 'open') users[u].open++;
+    else users[u].closed++;
+  });
+  const sorted = Object.entries(users).sort((a,b) => (b[1].open+b[1].closed) - (a[1].open+a[1].closed)).slice(0, 6);
+
+  document.getElementById('contribChart').innerHTML = sorted.map(([name, s]) => `
+    <div class="person-row">
+      <img class="person-avatar" src="${s.avatar}&s=56" alt="${escHtml(name)}">
+      <div class="person-name">${escHtml(name)}</div>
+      <div class="person-stats">
+        <span class="open">${s.open} open</span>
+        <span class="closed">${s.closed} closed</span>
+      </div>
+    </div>
+  `).join('') || '<div style="color:var(--text-muted);font-size:13px">No contributors</div>';
+}
+
+function renderStateChart() {
+  const open = state.issues.filter(i => i.state === 'open').length;
+  const closed = state.issues.filter(i => i.state === 'closed').length;
+  const total = open + closed || 1;
+  const openPct = (open / total * 100).toFixed(1);
+  const closedPct = (closed / total * 100).toFixed(1);
+
+  const radius = 60, circ = 2 * Math.PI * radius;
+  const openStroke = (open / total) * circ;
+
+  document.getElementById('stateChart').innerHTML = `
+    <div style="display:flex;align-items:center;gap:24px;justify-content:center;padding:10px 0">
+      <svg width="140" height="140" viewBox="0 0 140 140">
+        <circle cx="70" cy="70" r="${radius}" fill="none" stroke="var(--accent-purple)" stroke-width="18"/>
+        <circle cx="70" cy="70" r="${radius}" fill="none" stroke="var(--accent-green)" stroke-width="18"
+          stroke-dasharray="${openStroke} ${circ}" transform="rotate(-90 70 70)" stroke-linecap="round"/>
+        <text x="70" y="70" text-anchor="middle" dominant-baseline="central" fill="var(--text-primary)" font-size="22" font-weight="700" font-family="JetBrains Mono">${total}</text>
+        <text x="70" y="90" text-anchor="middle" fill="var(--text-muted)" font-size="10">TOTAL</text>
+      </svg>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <div style="width:12px;height:12px;background:var(--accent-green);border-radius:3px"></div>
+          <span style="font-size:13px">Open — ${open} (${openPct}%)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="width:12px;height:12px;background:var(--accent-purple);border-radius:3px"></div>
+          <span style="font-size:13px">Closed — ${closed} (${closedPct}%)</span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ════════════════════════════════════════════════════════════════
+    ISSUES VIEW
+   ════════════════════════════════════════════════════════════════ */
+function renderIssuesView() {
+  const tb = document.getElementById('issuesToolbar');
+  tb.style.display = 'flex';
+
+  // Build label filter chips in their own separate row
+  const labels = {};
+  state.issues.forEach(i => (i.labels || []).forEach(l => {
+    labels[l.name] = (labels[l.name] || 0) + 1;
+  }));
+  const top = Object.entries(labels).sort((a,b) => b[1] - a[1]).slice(0, 10);
+
+  const labelFilters = document.getElementById('labelFilters');
+  labelFilters.style.display = 'flex';
+  labelFilters.innerHTML =
+    `<span style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;padding:4px 4px 0 0">Labels:</span>` +
+    `<button class="filter-btn ${state.filters.label === 'all' ? 'active' : ''}" onclick="setLabel('all')">All</button>` +
+    top.map(([name, c]) => `<button class="filter-btn ${state.filters.label === name ? 'active' : ''}" onclick="setLabel('${escHtml(name).replace(/'/g, '&apos;')}')">${escHtml(name)} (${c})</button>`).join('');
+
+  document.getElementById('searchInput').value = state.filters.search;
+  document.getElementById('stateSelect').value = state.filters.state;
+  document.getElementById('sortSelect').value = state.filters.sort;
+  if (document.getElementById('dateRangeSelect')) document.getElementById('dateRangeSelect').value = state.filters.dateRange;
+  if (document.getElementById('severitySelect')) document.getElementById('severitySelect').value = state.filters.severity;
+
+  applyIssueFilters();
+}
+
+function setLabel(label) {
+  state.filters.label = label;
+  state.currentPage = 1;
+  renderIssuesView();
+}
+
+function applyIssueFilters() {
+  state.filters.search = document.getElementById('searchInput').value.toLowerCase();
+  state.filters.state = document.getElementById('stateSelect').value;
+  state.filters.sort = document.getElementById('sortSelect').value;
+  state.filters.dateRange = document.getElementById('dateRangeSelect')?.value || 'all';
+  state.filters.severity = document.getElementById('severitySelect')?.value || 'all';
+  state.currentPage = 1;
+
+  // Compute date boundary
+  const now = Date.now();
+  let dateBoundary = 0;
+  const startOfToday = new Date(); startOfToday.setHours(0,0,0,0);
+  switch (state.filters.dateRange) {
+    case 'today': dateBoundary = startOfToday.getTime(); break;
+    case '2d': dateBoundary = now - 2 * 86400000; break;
+    case '7d': dateBoundary = now - 7 * 86400000; break;
+    case '15d': dateBoundary = now - 15 * 86400000; break;
+    case '30d': dateBoundary = now - 30 * 86400000; break;
+    case '90d': dateBoundary = now - 90 * 86400000; break;
+    default: dateBoundary = 0;
+  }
+
+  let filtered = state.issues.filter(i => {
+    if (state.filters.state !== 'all' && i.state !== state.filters.state) return false;
+    if (state.filters.label !== 'all' && !i.labels.some(l => l.name === state.filters.label)) return false;
+    if (dateBoundary && new Date(i.created_at).getTime() < dateBoundary) return false;
+
+    // Severity filter (matches labels like P1, P2, p1, priority:high, etc.)
+    if (state.filters.severity !== 'all') {
+      const sev = getSeverity(i);
+      if (state.filters.severity === 'none') {
+        if (sev) return false;
+      } else {
+        if (sev !== state.filters.severity) return false;
+      }
+    }
+
+    if (state.filters.search) {
+      const text = `${i.title} ${i.body || ''} #${i.number}`.toLowerCase();
+      if (!text.includes(state.filters.search)) return false;
+    }
+    return true;
+  });
+
+  filtered.sort((a, b) => {
+    switch (state.filters.sort) {
+      case 'oldest': return new Date(a.created_at) - new Date(b.created_at);
+      case 'comments': return b.comments - a.comments;
+      case 'updated': return new Date(b.updated_at) - new Date(a.updated_at);
+      default: return new Date(b.created_at) - new Date(a.created_at);
+    }
+  });
+
+  state.filteredIssues = filtered;
+  renderIssuesList();
+  renderActiveFiltersSummary();
+}
+
+function renderActiveFiltersSummary() {
+  // Show a small badge of active filters at the top of the list
+  const list = document.getElementById('issuesList');
+  const active = [];
+  if (state.filters.state !== 'all') active.push(`State: ${state.filters.state}`);
+  if (state.filters.label !== 'all') active.push(`Label: ${state.filters.label}`);
+  if (state.filters.dateRange !== 'all') active.push(`Date: ${state.filters.dateRange}`);
+  if (state.filters.severity !== 'all') active.push(`Severity: ${state.filters.severity}`);
+  if (state.filters.search) active.push(`Search: "${state.filters.search}"`);
+
+  if (active.length > 0 && state.filteredIssues.length > 0) {
+    const summary = document.createElement('div');
+    summary.style.cssText = 'display:flex;gap:8px;align-items:center;font-size:12px;color:var(--text-secondary);margin-bottom:10px;flex-wrap:wrap';
+    summary.innerHTML = `
+      <span style="color:var(--text-muted)">Showing <strong style="color:var(--text-primary);font-family:JetBrains Mono,monospace">${state.filteredIssues.length}</strong> of ${state.issues.length}</span>
+      ${active.map(a => `<span style="background:var(--accent-blue-bg);color:var(--accent-blue);padding:3px 10px;border-radius:99px;font-size:11px">${escHtml(a)}</span>`).join('')}
+      <button onclick="clearAllFilters()" style="margin-left:auto;background:none;border:none;color:var(--accent-red);cursor:pointer;font-size:12px">Clear all</button>
+    `;
+    list.insertBefore(summary, list.firstChild);
+  }
+}
+
+function clearAllFilters() {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('stateSelect').value = 'all';
+  document.getElementById('dateRangeSelect').value = 'all';
+  document.getElementById('severitySelect').value = 'all';
+  document.getElementById('sortSelect').value = 'newest';
+  state.filters.label = 'all';
+  applyIssueFilters();
+  renderIssuesView(); // re-render label chips
+}
+
+// Detect severity from issue labels — supports P1/P2/P3/P4, p1/p2, priority:critical, etc.
+function getSeverity(issue) {
+  const labels = (issue.labels || []).map(l => l.name.toLowerCase());
+  for (const l of labels) {
+    // Direct P1/P2/P3/P4
+    if (/^p[1-4]$/.test(l)) return l.toUpperCase();
+    if (/^priority[:\s-]*p?([1-4])/.test(l)) return 'P' + RegExp.$1;
+    // Word mapping
+    if (/critical|blocker|sev[:\s-]*1|severity[:\s-]*1/.test(l)) return 'P1';
+    if (/high|major|sev[:\s-]*2|severity[:\s-]*2/.test(l)) return 'P2';
+    if (/medium|minor|sev[:\s-]*3|severity[:\s-]*3/.test(l)) return 'P3';
+    if (/low|trivial|sev[:\s-]*4|severity[:\s-]*4/.test(l)) return 'P4';
+  }
+  return null;
+}
+
+function renderIssuesList() {
+  const start = (state.currentPage - 1) * state.perPage;
+  const items = state.filteredIssues.slice(start, start + state.perPage);
+  const container = document.getElementById('issuesList');
+
+  if (!state.filteredIssues.length) {
+    container.innerHTML = '<div class="state-msg"><span class="icon">📭</span>No issues match<div class="sub">Try adjusting filters</div></div>';
+    document.getElementById('issuesPagination').style.display = 'none';
+    return;
+  }
+
+  container.innerHTML = items.map(i => renderIssueRow(i)).join('');
+  renderIssuesPagination();
+}
+
+function renderIssueRow(issue) {
+  const isOpen = issue.state === 'open';
+  const stateIcon = isOpen
+    ? `<svg viewBox="0 0 16 16"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg>`
+    : `<svg viewBox="0 0 16 16"><path d="M11.28 6.78a.75.75 0 0 0-1.06-1.06L7.25 8.69 5.78 7.22a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l3.5-3.5Z"/><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0Zm-1.5 0a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0Z"/></svg>`;
+
+  const labels = (issue.labels || []).map(l => {
+    const bg = `#${l.color}`;
+    return `<span class="label-tag" style="background:${bg}33;color:${bg};border:1px solid ${bg}55">${escHtml(l.name)}</span>`;
+  }).join('');
+
+  const assignees = (issue.assignees || []).slice(0, 3).map(a =>
+    `<img class="assignee-avatar" src="${a.avatar_url}&s=48" title="${escHtml(a.login)}">`
+  ).join('');
+
+  return `
+    <div class="issue-row" onclick="openIssue(${issue.number})">
+      <div class="issue-state-icon ${isOpen ? 'open' : 'closed'}">${stateIcon}</div>
+      <div class="issue-body">
+        <div class="issue-title">
+          <span class="issue-number">#${issue.number}</span>
+          ${escHtml(issue.title)}
+          <span class="issue-labels">${labels}</span>
+        </div>
+        <div class="issue-meta">
+          <span>opened ${relativeTime(issue.created_at)} by ${escHtml(issue.user?.login || 'unknown')}</span>
+          ${issue.milestone ? `<span>🎯 ${escHtml(issue.milestone.title)}</span>` : ''}
+          <span>updated ${relativeTime(issue.updated_at)}</span>
+        </div>
+      </div>
+      <div class="issue-right">
+        ${assignees ? `<div class="assignee-stack">${assignees}</div>` : ''}
+        ${issue.comments > 0 ? `<div class="comment-count"><svg viewBox="0 0 16 16"><path d="M1 2.75C1 1.784 1.784 1 2.75 1h10.5c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 13.25 12H9.06l-2.573 2.573A1.458 1.458 0 0 1 4 13.543V12H2.75A1.75 1.75 0 0 1 1 10.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h4.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"/></svg>${issue.comments}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderIssuesPagination() {
+  const total = Math.ceil(state.filteredIssues.length / state.perPage);
+  const c = document.getElementById('issuesPagination');
+  if (total <= 1) { c.style.display = 'none'; return; }
+  c.style.display = 'flex';
+
+  let html = `<button class="page-btn" onclick="gotoIssuePage(${state.currentPage-1})" ${state.currentPage===1?'disabled':''}>← Prev</button>`;
+  const range = pageRange(state.currentPage, total);
+  range.forEach(p => {
+    if (p === '...') html += `<span class="page-btn" style="cursor:default;border:none;background:none">…</span>`;
+    else html += `<button class="page-btn ${p===state.currentPage?'active':''}" onclick="gotoIssuePage(${p})">${p}</button>`;
+  });
+  html += `<button class="page-btn" onclick="gotoIssuePage(${state.currentPage+1})" ${state.currentPage===total?'disabled':''}>Next →</button>`;
+  c.innerHTML = html;
+}
+
+function gotoIssuePage(p) {
+  const total = Math.ceil(state.filteredIssues.length / state.perPage);
+  if (p < 1 || p > total) return;
+  state.currentPage = p;
+  renderIssuesList();
+  window.scrollTo({ top: 200, behavior: 'smooth' });
+}
+
+/* ════════════════════════════════════════════════════════════════
+    ISSUE DETAIL DRAWER
+   ════════════════════════════════════════════════════════════════ */
+async function openIssue(number) {
+  const issue = state.allItems.find(i => i.number === number);
+  if (!issue) return;
+  state.currentIssue = issue;
+
+  document.getElementById('overlay').classList.add('active');
+  document.getElementById('drawer').classList.add('active');
+  document.getElementById('drawerTitle').innerHTML = `<span class="num">#${issue.number}</span> ${escHtml(issue.title)}`;
+
+  const stateBadge = document.getElementById('drawerState');
+  const isPR = !!issue.pull_request;
+  if (isPR) {
+    if (issue.merged) {
+      stateBadge.className = 'state-badge merged';
+      stateBadge.textContent = 'Merged';
+    } else if (issue.state === 'open') {
+      stateBadge.className = 'state-badge open';
+      stateBadge.textContent = issue.draft ? 'Draft' : 'Open';
+    } else {
+      stateBadge.className = 'state-badge closed';
+      stateBadge.textContent = 'Closed';
+    }
+  } else {
+    stateBadge.className = `state-badge ${issue.state}`;
+    stateBadge.textContent = issue.state === 'open' ? 'Open' : 'Closed';
+  }
+
+  // Two-column layout: main (left) + sidebar (right)
+  document.getElementById('drawerBody').innerHTML = `
+    <div class="drawer-main">
+      <div class="issue-detail-header">
+        <span>opened by <strong>${escHtml(issue.user?.login)}</strong></span>
+        <span class="divider">·</span>
+        <span>${relativeTime(issue.created_at)} (${new Date(issue.created_at).toLocaleString()})</span>
+        ${issue.closed_at ? `<span class="divider">·</span><span>closed ${relativeTime(issue.closed_at)}</span>` : ''}
+        <span class="divider">·</span>
+        <a href="${issue.html_url}" target="_blank">View on GitHub ↗</a>
+      </div>
+
+      <div class="drawer-section">
+        <h4>📝 Description</h4>
+        <div class="issue-description">${renderMarkdown(issue.body) || '<em style="color:var(--text-muted)">No description provided.</em>'}</div>
+      </div>
+
+      <div class="drawer-section">
+        <h4>🕒 Timeline & Activity</h4>
+        <div id="timelineContainer" class="timeline">
+          <div class="timeline-event">
+            <div class="timeline-dot created">＋</div>
+            <div class="timeline-content">
+              <div><img src="${issue.user?.avatar_url}&s=36"><span class="timeline-actor">${escHtml(issue.user?.login)}</span> <span class="timeline-text">opened this ${isPR ? 'pull request' : 'issue'}</span></div>
+              <span class="timeline-time">${new Date(issue.created_at).toLocaleString()}</span>
+            </div>
+          </div>
+          <div style="padding:20px 0;color:var(--text-muted);font-size:13px;text-align:center"><div class="spinner"></div>Loading timeline…</div>
+        </div>
+      </div>
+
+      <div class="comment-form">
+        <h4 style="font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px">💬 Add Comment</h4>
+        <textarea id="commentInput" placeholder="Write a comment… (Markdown supported)"></textarea>
+        <div class="comment-form-actions">
+          <span style="font-size:11px;color:var(--text-muted)">Posting as: ${state.currentUser ? '<strong>'+escHtml(state.currentUser.login)+'</strong>' : '<em>token required</em>'}</span>
+          <button class="btn btn-primary" onclick="postComment()" ${!state.currentUser?'disabled':''}>💬 Post Comment</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-side">
+      <div class="side-card">
+        <h5>👤 Assignees <span class="edit-link" onclick="promptAssign()">Edit</span></h5>
+        <div class="side-list">
+          ${(issue.assignees||[]).length
+            ? (issue.assignees||[]).map(a => `<span class="assignee-chip"><img src="${a.avatar_url}&s=32">${escHtml(a.login)}</span>`).join('')
+            : '<span class="side-empty">No one assigned</span>'}
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h5>🏷 Labels <span class="edit-link" onclick="promptLabel()">Edit</span></h5>
+        <div class="side-list">
+          ${(issue.labels||[]).length
+            ? (issue.labels||[]).map(l => `<span class="label-chip" style="background:#${l.color}33;color:#${l.color};border-color:#${l.color}55">${escHtml(l.name)}</span>`).join('')
+            : '<span class="side-empty">No labels</span>'}
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h5>🎯 Milestone</h5>
+        <div>${issue.milestone ? `<strong>${escHtml(issue.milestone.title)}</strong>${issue.milestone.due_on ? `<div style="font-size:11px;color:var(--text-muted);margin-top:4px">Due ${new Date(issue.milestone.due_on).toLocaleDateString()}</div>`:''}` : '<span class="side-empty">None</span>'}</div>
+      </div>
+
+      <div class="side-card">
+        <h5>📊 Activity Stats</h5>
+        <div style="font-size:13px;line-height:2">
+          <div><span style="color:var(--text-muted)">Created:</span> <strong>${new Date(issue.created_at).toLocaleDateString()}</strong></div>
+          <div><span style="color:var(--text-muted)">Last Updated:</span> <strong>${relativeTime(issue.updated_at)}</strong></div>
+          <div><span style="color:var(--text-muted)">Age:</span> <strong>${Math.floor((Date.now() - new Date(issue.created_at))/86400000)} days</strong></div>
+          ${issue.closed_at ? `<div><span style="color:var(--text-muted)">Time to Close:</span> <strong>${Math.floor((new Date(issue.closed_at) - new Date(issue.created_at))/86400000)} days</strong></div>` : ''}
+          <div><span style="color:var(--text-muted)">Comments:</span> <strong>${issue.comments}</strong></div>
+        </div>
+      </div>
+
+      ${isPR ? `
+      <div class="side-card">
+        <h5>⑂ Pull Request Details</h5>
+        <div style="font-size:12px;line-height:1.8">
+          ${issue.head_branch ? `<div style="font-family:JetBrains Mono,monospace;font-size:11px;background:var(--bg-primary);padding:6px 8px;border-radius:4px;margin-bottom:6px;word-break:break-all">${escHtml(issue.head_branch)} → ${escHtml(issue.base_branch)}</div>` : ''}
+          ${issue.additions !== undefined ? `
+            <div><span style="color:var(--accent-green)">+${issue.additions}</span> <span style="color:var(--accent-red)">−${issue.deletions}</span> in <strong>${issue.changed_files}</strong> files</div>
+          ` : ''}
+          ${issue.draft ? '<div style="color:var(--accent-orange);margin-top:6px">📝 Draft</div>' : ''}
+        </div>
+      </div>
+      ` : ''}
+
+      <div class="side-card">
+        <h5>🔗 Quick Links</h5>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+          <a href="${issue.html_url}" target="_blank" style="color:var(--accent-blue);text-decoration:none">View on GitHub ↗</a>
+          <a href="${issue.html_url}/edit" target="_blank" style="color:var(--accent-blue);text-decoration:none">Edit on GitHub ↗</a>
+          <span style="color:var(--text-muted);font-family:JetBrains Mono,monospace;font-size:11px;margin-top:4px;word-break:break-all">${state.repo}#${issue.number}</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  renderDrawerActions(issue);
+
+  // Fetch timeline events + comments (both from timeline API)
+  loadTimeline(issue);
+}
+
+async function loadTimeline(issue) {
+  const container = document.getElementById('timelineContainer');
+
+  try {
+    // The timeline API is richer than the events API — includes comments, assignments, labels, etc.
+    const events = await gh(`/repos/${state.repo}/issues/${issue.number}/timeline?per_page=100`, {
+      headers: { 'Accept': 'application/vnd.github.mockingbird-preview+json,application/vnd.github+json' }
+    });
+
+    // Combine: creation event (synthetic) + timeline events
+    const allEvents = [
+      {
+        _type: 'synthetic_created',
+        actor: issue.user,
+        created_at: issue.created_at
+      },
+      ...events
+    ];
+
+    // Sort chronologically
+    allEvents.sort((a, b) => {
+      const ta = new Date(a.created_at || a.submitted_at || 0);
+      const tb = new Date(b.created_at || b.submitted_at || 0);
+      return ta - tb;
+    });
+
+    container.innerHTML = allEvents.map(ev => renderTimelineEvent(ev, issue)).filter(Boolean).join('');
+  } catch (e) {
+    container.innerHTML = `<div class="timeline-event"><div class="timeline-dot">!</div><div class="timeline-content"><span style="color:var(--accent-red)">Failed to load timeline: ${escHtml(e.message)}</span></div></div>`;
+  }
+}
+
+function renderTimelineEvent(ev, issue) {
+  const isPR = !!issue.pull_request;
+  const actor = ev.actor || ev.user || {};
+  const when = ev.created_at || ev.submitted_at;
+  const timeStr = when ? `<span class="timeline-time" title="${new Date(when).toLocaleString()}">${relativeTime(when)}</span>` : '';
+  const actorHtml = actor.login ? `<img src="${actor.avatar_url}&s=36"><span class="timeline-actor">${escHtml(actor.login)}</span>` : '<span class="timeline-actor">Someone</span>';
+
+  const eventType = ev._type || ev.event;
+
+  switch (eventType) {
+    case 'synthetic_created':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot created">＋</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">opened this ${isPR ? 'pull request' : 'issue'}</span></div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'commented':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot commented">💬</div>
+          <div class="timeline-content" style="flex-direction:column;align-items:stretch">
+            <div>${actorHtml} <span class="timeline-text">commented</span> ${timeStr}</div>
+            <div class="timeline-comment">${renderMarkdown(ev.body) || '<em style="color:var(--text-muted)">empty comment</em>'}</div>
+          </div>
+        </div>`;
+
+    case 'assigned':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot assigned">👤</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">assigned</span> <strong>${escHtml(ev.assignee?.login || 'someone')}</strong></div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'unassigned':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot unassigned">✕</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">unassigned</span> <strong>${escHtml(ev.assignee?.login || 'someone')}</strong></div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'labeled': {
+      const label = ev.label || {};
+      const bg = label.color ? `#${label.color}` : '#888';
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot labeled">🏷</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">added label</span> <span class="timeline-label-chip" style="background:${bg}33;color:${bg};border:1px solid ${bg}55">${escHtml(label.name||'')}</span></div>
+            ${timeStr}
+          </div>
+        </div>`;
+    }
+
+    case 'unlabeled': {
+      const label = ev.label || {};
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot unlabeled">✕</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">removed label</span> <span class="timeline-label-chip" style="background:var(--bg-tertiary);color:var(--text-secondary);text-decoration:line-through">${escHtml(label.name||'')}</span></div>
+            ${timeStr}
+          </div>
+        </div>`;
+    }
+
+    case 'closed':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot closed">🔒</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">closed this ${isPR ? 'pull request' : 'issue'}</span>${ev.state_reason ? ` <span style="color:var(--text-muted)">as ${escHtml(ev.state_reason)}</span>` : ''}</div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'reopened':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot reopened">🔓</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">reopened this</span></div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'merged':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot closed">⑂</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">merged commit</span> <code style="font-size:11px">${escHtml((ev.commit_id||'').slice(0,7))}</code></div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'milestoned':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot milestoned">🎯</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">added to milestone</span> <strong>${escHtml(ev.milestone?.title || '')}</strong></div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'demilestoned':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot demilestoned">✕</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">removed from milestone</span> <strong>${escHtml(ev.milestone?.title || '')}</strong></div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'renamed':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot renamed">✎</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">renamed from</span> <em>"${escHtml(ev.rename?.from || '')}"</em> <span class="timeline-text">to</span> <em>"${escHtml(ev.rename?.to || '')}"</em></div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'cross-referenced': {
+      const src = ev.source?.issue;
+      if (!src) return '';
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot cross-referenced">🔗</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">referenced this in</span> <a href="${src.html_url}" target="_blank" style="color:var(--accent-blue)">#${src.number} ${escHtml(src.title||'')}</a></div>
+            ${timeStr}
+          </div>
+        </div>`;
+    }
+
+    case 'referenced':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot referenced">🔗</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">referenced this in commit</span> ${ev.commit_id ? `<code style="font-size:11px">${escHtml(ev.commit_id.slice(0,7))}</code>` : ''}</div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'reviewed':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot commented">👁</div>
+          <div class="timeline-content" style="flex-direction:column;align-items:stretch">
+            <div>${actorHtml} <span class="timeline-text">reviewed</span> <strong style="color:${ev.state==='approved'?'var(--accent-green)':ev.state==='changes_requested'?'var(--accent-red)':'var(--text-secondary)'}">${escHtml(ev.state||'')}</strong> ${timeStr}</div>
+            ${ev.body ? `<div class="timeline-comment">${renderMarkdown(ev.body)}</div>` : ''}
+          </div>
+        </div>`;
+
+    case 'review_requested':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot assigned">👁</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">requested review from</span> <strong>${escHtml(ev.requested_reviewer?.login || ev.requested_team?.name || 'someone')}</strong></div>
+            ${timeStr}
+          </div>
+        </div>`;
+
+    case 'committed':
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot referenced">⚙</div>
+          <div class="timeline-content" style="flex-direction:column;align-items:stretch">
+            <div><strong>${escHtml(ev.author?.name || 'someone')}</strong> <span class="timeline-text">committed</span> <code style="font-size:11px">${escHtml((ev.sha||'').slice(0,7))}</code> ${when ? `<span class="timeline-time">${relativeTime(when)}</span>`:''}</div>
+            ${ev.message ? `<div style="font-size:12px;color:var(--text-secondary);margin-top:4px;font-family:JetBrains Mono,monospace">${escHtml(ev.message.split('\n')[0])}</div>` : ''}
+          </div>
+        </div>`;
+
+    default:
+      // Generic fallback for other event types
+      return `
+        <div class="timeline-event">
+          <div class="timeline-dot">·</div>
+          <div class="timeline-content">
+            <div>${actorHtml} <span class="timeline-text">${escHtml(eventType||'')}</span></div>
+            ${timeStr}
+          </div>
+        </div>`;
+  }
+}
+
+function renderDrawerActions(issue) {
+  const actions = document.getElementById('drawerActions');
+  if (!state.currentUser) {
+    actions.style.display = 'none';
+    return;
+  }
+  actions.style.display = 'flex';
+  const isOpen = issue.state === 'open';
+  actions.innerHTML = `
+    ${isOpen
+      ? `<button class="btn btn-danger" onclick="changeState('closed')">🔒 Close Issue</button>`
+      : `<button class="btn btn-success" onclick="changeState('open')">🔓 Reopen Issue</button>`
+    }
+    <button class="btn btn-ghost" onclick="promptAssign()">👤 Assign</button>
+    <button class="btn btn-ghost" onclick="promptLabel()">🏷 Labels</button>
+    <a class="btn btn-ghost" href="${issue.html_url}" target="_blank" style="text-decoration:none">↗ Open on GitHub</a>
+  `;
+}
+
+function closeDrawer() {
+  document.getElementById('overlay').classList.remove('active');
+  document.getElementById('drawer').classList.remove('active');
+  state.currentIssue = null;
+}
+
+/* ════════════════════════════════════════════════════════════════
+    ISSUE ACTIONS (comment, close, assign, label)
+   ════════════════════════════════════════════════════════════════ */
+async function postComment() {
+  const input = document.getElementById('commentInput');
+  const body = input.value.trim();
+  if (!body) return;
+  if (!state.currentIssue) return;
+
+  try {
+    await gh(`/repos/${state.repo}/issues/${state.currentIssue.number}/comments`, {
+      method: 'POST',
+      body: JSON.stringify({ body })
+    });
+    input.value = '';
+    state.currentIssue.comments++;
+    showToast('Comment posted', 'success');
+    // Reload timeline to show the new comment in context
+    loadTimeline(state.currentIssue);
+  } catch (e) {
+    showToast('Failed: ' + e.message, 'error');
+  }
+}
+
+async function changeState(newState) {
+  if (!state.currentIssue) return;
+  if (!confirm(`${newState === 'closed' ? 'Close' : 'Reopen'} issue #${state.currentIssue.number}?`)) return;
+
+  try {
+    const updated = await gh(`/repos/${state.repo}/issues/${state.currentIssue.number}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ state: newState })
+    });
+    state.currentIssue.state = updated.state;
+    state.currentIssue.closed_at = updated.closed_at;
+
+    const idx = state.allItems.findIndex(i => i.number === state.currentIssue.number);
+    if (idx >= 0) state.allItems[idx] = { ...state.allItems[idx], ...updated };
+
+    // Rebuild issue/PR arrays
+    state.issues = state.allItems.filter(i => !i.pull_request);
+    state.prs = state.allItems.filter(i => i.pull_request);
+
+    showToast(`Issue ${newState}`, 'success');
+    openIssue(state.currentIssue.number);
+    if (document.getElementById('view-issues').classList.contains('active')) applyIssueFilters();
+  } catch (e) {
+    showToast('Failed: ' + e.message, 'error');
+  }
+}
+
+async function promptAssign() {
+  const current = (state.currentIssue.assignees||[]).map(a => a.login).join(', ');
+  const input = prompt(`Assignees (comma-separated GitHub usernames):\nCurrent: ${current || 'none'}`, current);
+  if (input === null) return;
+  const assignees = input.split(',').map(s => s.trim()).filter(Boolean);
+
+  try {
+    const updated = await gh(`/repos/${state.repo}/issues/${state.currentIssue.number}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ assignees })
+    });
+    state.currentIssue.assignees = updated.assignees;
+    showToast('Assignees updated', 'success');
+    openIssue(state.currentIssue.number);
+  } catch (e) {
+    showToast('Failed: ' + e.message, 'error');
+  }
+}
+
+async function promptLabel() {
+  const current = (state.currentIssue.labels||[]).map(l => l.name).join(', ');
+  const input = prompt(`Labels (comma-separated):\nCurrent: ${current || 'none'}`, current);
+  if (input === null) return;
+  const labels = input.split(',').map(s => s.trim()).filter(Boolean);
+
+  try {
+    const updated = await gh(`/repos/${state.repo}/issues/${state.currentIssue.number}/labels`, {
+      method: 'PUT',
+      body: JSON.stringify({ labels })
+    });
+    state.currentIssue.labels = updated;
+    showToast('Labels updated', 'success');
+    openIssue(state.currentIssue.number);
+  } catch (e) {
+    showToast('Failed: ' + e.message, 'error');
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+    PULL REQUESTS VIEW
+   ════════════════════════════════════════════════════════════════ */
+function renderPRsView() {
+  const open = state.prs.filter(p => p.state === 'open').length;
+  const merged = state.prs.filter(p => p.merged).length;
+  const closed = state.prs.filter(p => p.state === 'closed' && !p.merged).length;
+  const draft = state.prs.filter(p => p.draft).length;
+
+  // Merge rate
+  const totalClosed = merged + closed;
+  const mergeRate = totalClosed ? (merged / totalClosed * 100).toFixed(1) : 0;
+
+  // Avg merge time
+  const mergedPRs = state.prs.filter(p => p.merged && p.merged_at);
+  const avgMerge = mergedPRs.length
+    ? mergedPRs.reduce((s, p) => s + (new Date(p.merged_at) - new Date(p.created_at)), 0) / mergedPRs.length / 86400000
+    : 0;
+
+  // Total lines changed
+  const totalAdds = state.prs.reduce((s, p) => s + (p.additions || 0), 0);
+  const totalDels = state.prs.reduce((s, p) => s + (p.deletions || 0), 0);
+
+  document.getElementById('prStats').innerHTML = `
+    <div class="stat-card"><div class="stat-icon total">⑂</div><div><div class="stat-label">Total PRs</div><div class="stat-value">${state.prs.length}</div></div></div>
+    <div class="stat-card"><div class="stat-icon open">●</div><div><div class="stat-label">Open</div><div class="stat-value">${open}</div></div></div>
+    <div class="stat-card"><div class="stat-icon pr">✓</div><div><div class="stat-label">Merged</div><div class="stat-value">${merged}</div></div></div>
+    <div class="stat-card"><div class="stat-icon danger">✕</div><div><div class="stat-label">Closed</div><div class="stat-value">${closed}</div></div></div>
+    <div class="stat-card"><div class="stat-icon warn">✎</div><div><div class="stat-label">Draft</div><div class="stat-value">${draft}</div></div></div>
+    <div class="stat-card"><div class="stat-icon open">%</div><div><div class="stat-label">Merge Rate</div><div class="stat-value">${mergeRate}<span style="font-size:14px;color:var(--text-muted)">%</span></div></div></div>
+    <div class="stat-card"><div class="stat-icon warn">⏱</div><div><div class="stat-label">Avg Merge Time</div><div class="stat-value">${avgMerge.toFixed(1)}<span style="font-size:14px;color:var(--text-muted)">d</span></div></div></div>
+    <div class="stat-card"><div class="stat-icon pr">Δ</div><div><div class="stat-label">Code Changed</div><div class="stat-value" style="font-size:16px"><span style="color:var(--accent-green)">+${totalAdds}</span> / <span style="color:var(--accent-red)">−${totalDels}</span></div></div></div>
+  `;
+
+  // Top PR authors
+  const authors = {};
+  state.prs.forEach(p => {
+    const u = p.user?.login;
+    if (!u) return;
+    if (!authors[u]) authors[u] = { merged: 0, open: 0, closed: 0, avatar: p.user.avatar_url };
+    if (p.merged) authors[u].merged++;
+    else if (p.state === 'open') authors[u].open++;
+    else authors[u].closed++;
+  });
+  const topAuthors = Object.entries(authors).sort((a,b) => (b[1].merged+b[1].open) - (a[1].merged+a[1].open)).slice(0, 6);
+
+  document.getElementById('prCharts').innerHTML = `
+    <div class="chart-card">
+      <h3>Top PR Authors</h3>
+      <div>${topAuthors.map(([name, s]) => `
+        <div class="person-row">
+          <img class="person-avatar" src="${s.avatar}&s=56">
+          <div class="person-name">${escHtml(name)}</div>
+          <div class="person-stats">
+            <span style="color:var(--accent-green)">${s.open} open</span>
+            <span style="color:var(--accent-purple)">${s.merged} merged</span>
+          </div>
+        </div>`).join('') || '<div style="color:var(--text-muted);font-size:13px">No PRs</div>'}
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>PR Outcomes</h3>
+      ${renderPRPie(merged, closed, open)}
+    </div>
+  `;
+
+  // PR list (simple)
+  const sorted = [...state.prs].sort((a,b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 30);
+  document.getElementById('prsList').innerHTML = `
+    <h3 style="font-size:13px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin:20px 0 12px">Recent Pull Requests</h3>
+    ${sorted.map(pr => renderPRRow(pr)).join('')}
+  `;
+}
+
+function renderPRPie(merged, closed, open) {
+  const total = merged + closed + open || 1;
+  const r = 50, circ = 2 * Math.PI * r;
+  const mergedLen = (merged/total) * circ;
+  const closedLen = (closed/total) * circ;
+  const openLen = (open/total) * circ;
+  return `
+    <div style="display:flex;align-items:center;gap:24px;justify-content:center;padding:10px 0">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--bg-tertiary)" stroke-width="18"/>
+        <circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--accent-purple)" stroke-width="18"
+          stroke-dasharray="${mergedLen} ${circ}" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+        <circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--accent-red)" stroke-width="18"
+          stroke-dasharray="${closedLen} ${circ}" stroke-dashoffset="${-mergedLen}" transform="rotate(-90 60 60)"/>
+        <circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--accent-green)" stroke-width="18"
+          stroke-dasharray="${openLen} ${circ}" stroke-dashoffset="${-(mergedLen+closedLen)}" transform="rotate(-90 60 60)"/>
+      </svg>
+      <div style="font-size:13px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:12px;height:12px;background:var(--accent-purple);border-radius:3px"></div>Merged ${merged}</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:12px;height:12px;background:var(--accent-green);border-radius:3px"></div>Open ${open}</div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;background:var(--accent-red);border-radius:3px"></div>Closed ${closed}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPRRow(pr) {
+  let stateCls, stateSvg;
+  if (pr.merged) {
+    stateCls = 'pr-merged';
+    stateSvg = `<svg viewBox="0 0 16 16"><path d="M5 3.254V3.25v.005a.75.75 0 110-.005v.004zm.45 1.9a2.25 2.25 0 10-1.95.218v5.256a2.25 2.25 0 101.5 0V7.123A5.735 5.735 0 009.25 9h1.378a2.251 2.251 0 100-1.5H9.25a4.25 4.25 0 01-3.8-2.346zM12.75 9a.75.75 0 100-1.5.75.75 0 000 1.5zm-8.5 4.5a.75.75 0 100-1.5.75.75 0 000 1.5z"/></svg>`;
+  } else if (pr.state === 'open') {
+    stateCls = 'pr-open';
+    stateSvg = `<svg viewBox="0 0 16 16"><path d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"/></svg>`;
+  } else {
+    stateCls = 'pr-closed';
+    stateSvg = `<svg viewBox="0 0 16 16"><path d="M3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zm10.5 8.25a.75.75 0 100 1.5.75.75 0 000-1.5zm-.75-8.875a.75.75 0 01.75-.75h2A1.5 1.5 0 0115.5 3.375V10.5a.75.75 0 01-1.5 0V3.375l-2 .001a.75.75 0 01-.75-.751zm.22 5.969a.75.75 0 011.06 0l1.5 1.5a.75.75 0 11-1.06 1.06l-.97-.97-.97.97a.75.75 0 11-1.06-1.06l1.5-1.5z"/></svg>`;
+  }
+  return `
+    <div class="issue-row" onclick="openIssue(${pr.number})">
+      <div class="issue-state-icon ${stateCls}">${stateSvg}</div>
+      <div class="issue-body">
+        <div class="issue-title"><span class="issue-number">#${pr.number}</span>${escHtml(pr.title)}</div>
+        <div class="issue-meta">
+          <span>by ${escHtml(pr.user?.login)}</span>
+          <span>${relativeTime(pr.created_at)}</span>
+          ${pr.merged ? `<span style="color:var(--accent-purple)">merged ${relativeTime(pr.merged_at)}</span>` : ''}
+          ${pr.additions !== undefined ? `<span><span style="color:var(--accent-green)">+${pr.additions}</span> <span style="color:var(--accent-red)">−${pr.deletions}</span></span>` : ''}
+        </div>
+      </div>
+      <div class="issue-right">
+        ${pr.comments ? `<div class="comment-count"><svg viewBox="0 0 16 16"><path d="M1 2.75C1 1.784 1.784 1 2.75 1h10.5c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 13.25 12H9.06l-2.573 2.573A1.458 1.458 0 0 1 4 13.543V12H2.75A1.75 1.75 0 0 1 1 10.25Z"/></svg>${pr.comments}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+/* ════════════════════════════════════════════════════════════════
+    TEAM VIEW
+   ════════════════════════════════════════════════════════════════ */
+function renderTeamView() {
+  // Per-user stats
+  const users = {};
+  const addUser = (login, avatar) => {
+    if (!users[login]) users[login] = {
+      avatar, opened_issues: 0, closed_issues_by: 0, open_issues: 0,
+      assigned_open: 0, assigned_total: 0, prs_opened: 0, prs_merged: 0, prs_closed: 0
+    };
+  };
+
+  state.issues.forEach(i => {
+    if (i.user?.login) {
+      addUser(i.user.login, i.user.avatar_url);
+      users[i.user.login].opened_issues++;
+      if (i.state === 'open') users[i.user.login].open_issues++;
+    }
+    (i.assignees||[]).forEach(a => {
+      addUser(a.login, a.avatar_url);
+      users[a.login].assigned_total++;
+      if (i.state === 'open') users[a.login].assigned_open++;
+    });
+    if (i.closed_by?.login) {
+      addUser(i.closed_by.login, i.closed_by.avatar_url);
+      users[i.closed_by.login].closed_issues_by++;
+    }
+  });
+  state.prs.forEach(p => {
+    if (p.user?.login) {
+      addUser(p.user.login, p.user.avatar_url);
+      users[p.user.login].prs_opened++;
+      if (p.merged) users[p.user.login].prs_merged++;
+      else if (p.state === 'closed') users[p.user.login].prs_closed++;
+    }
+  });
+
+  const sorted = Object.entries(users).sort((a,b) => {
+    const aTotal = a[1].opened_issues + a[1].assigned_total + a[1].prs_opened;
+    const bTotal = b[1].opened_issues + b[1].assigned_total + b[1].prs_opened;
+    return bTotal - aTotal;
+  });
+
+  // Issue aging buckets
+  const now = Date.now();
+  const aging = { under7: 0, under30: 0, under90: 0, over90: 0 };
+  state.issues.filter(i => i.state === 'open').forEach(i => {
+    const days = (now - new Date(i.created_at)) / 86400000;
+    if (days < 7) aging.under7++;
+    else if (days < 30) aging.under30++;
+    else if (days < 90) aging.under90++;
+    else aging.over90++;
+  });
+
+  // Velocity: issues closed per week last 8 weeks
+  const weeks = 8;
+  const closedBuckets = new Array(weeks).fill(0);
+  state.issues.filter(i => i.closed_at).forEach(i => {
+    const w = Math.floor((now - new Date(i.closed_at)) / (86400000 * 7));
+    if (w >= 0 && w < weeks) closedBuckets[weeks - 1 - w]++;
+  });
+  const vMax = Math.max(...closedBuckets, 1);
+
+  document.getElementById('teamCharts').innerHTML = `
+    <div class="chart-row">
+      <div class="chart-card">
+        <h3>Open Issue Aging</h3>
+        <div class="bar-row"><div class="bar-label">&lt; 7 days</div><div class="bar-track"><div class="bar-fill" style="width:${aging.under7/Math.max(aging.under7,aging.under30,aging.under90,aging.over90,1)*100}%;background:var(--accent-green)"></div></div><div class="bar-count">${aging.under7}</div></div>
+        <div class="bar-row"><div class="bar-label">7–30 days</div><div class="bar-track"><div class="bar-fill" style="width:${aging.under30/Math.max(aging.under7,aging.under30,aging.under90,aging.over90,1)*100}%;background:var(--accent-yellow)"></div></div><div class="bar-count">${aging.under30}</div></div>
+        <div class="bar-row"><div class="bar-label">30–90 days</div><div class="bar-track"><div class="bar-fill" style="width:${aging.under90/Math.max(aging.under7,aging.under30,aging.under90,aging.over90,1)*100}%;background:var(--accent-orange)"></div></div><div class="bar-count">${aging.under90}</div></div>
+        <div class="bar-row"><div class="bar-label">&gt; 90 days</div><div class="bar-track"><div class="bar-fill" style="width:${aging.over90/Math.max(aging.under7,aging.under30,aging.under90,aging.over90,1)*100}%;background:var(--accent-red)"></div></div><div class="bar-count">${aging.over90}</div></div>
+      </div>
+      <div class="chart-card">
+        <h3>Velocity (Issues Closed / Week)</h3>
+        <div style="display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:14px">
+          ${closedBuckets.map((v,i) => `
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%">
+              <div style="flex:1;display:flex;align-items:flex-end;width:100%">
+                <div style="width:100%;background:linear-gradient(to top, var(--accent-blue), var(--accent-purple));height:${v/vMax*100}%;border-radius:3px 3px 0 0;min-height:2px" title="${v} closed"></div>
+              </div>
+              <div style="font-size:10px;color:var(--text-muted);font-family:JetBrains Mono,monospace">${v}</div>
+              <div style="font-size:10px;color:var(--text-muted)">${weeks-1-i===0?'now':(weeks-1-i)+'w'}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-top:16px">
+      <h3>Full Team Breakdown</h3>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px">
+          <thead>
+            <tr style="border-bottom:1px solid var(--border);color:var(--text-secondary);font-size:11px;text-transform:uppercase;letter-spacing:0.5px">
+              <th style="text-align:left;padding:10px 8px">User</th>
+              <th style="text-align:right;padding:10px 8px">Opened</th>
+              <th style="text-align:right;padding:10px 8px">Open</th>
+              <th style="text-align:right;padding:10px 8px">Assigned</th>
+              <th style="text-align:right;padding:10px 8px">Closed By</th>
+              <th style="text-align:right;padding:10px 8px">PRs</th>
+              <th style="text-align:right;padding:10px 8px">Merged</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${sorted.map(([name, s]) => `
+              <tr style="border-bottom:1px solid var(--border)">
+                <td style="padding:10px 8px"><div style="display:flex;align-items:center;gap:8px"><img src="${s.avatar}&s=40" style="width:22px;height:22px;border-radius:50%"> ${escHtml(name)}</div></td>
+                <td style="text-align:right;padding:10px 8px;font-family:JetBrains Mono,monospace">${s.opened_issues}</td>
+                <td style="text-align:right;padding:10px 8px;font-family:JetBrains Mono,monospace;color:var(--accent-green)">${s.open_issues}</td>
+                <td style="text-align:right;padding:10px 8px;font-family:JetBrains Mono,monospace">${s.assigned_open}/${s.assigned_total}</td>
+                <td style="text-align:right;padding:10px 8px;font-family:JetBrains Mono,monospace;color:var(--accent-purple)">${s.closed_issues_by}</td>
+                <td style="text-align:right;padding:10px 8px;font-family:JetBrains Mono,monospace">${s.prs_opened}</td>
+                <td style="text-align:right;padding:10px 8px;font-family:JetBrains Mono,monospace;color:var(--accent-purple)">${s.prs_merged}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+/* ════════════════════════════════════════════════════════════════
+    MY TICKETS VIEW
+   ════════════════════════════════════════════════════════════════ */
+async function fetchReviewRequested() {
+  if (!state.currentUser) return;
+  try {
+    // Search for PRs in this repo where current user is a review requested
+    const q = `repo:${state.repo}+is:pr+is:open+review-requested:${state.currentUser.login}`;
+    const res = await gh(`/search/issues?q=${q}&per_page=100`);
+    state.mineReviewRequested = new Set((res.items || []).map(i => i.number));
+    updateMineBadge();
+    // Re-render if currently on mine tab
+    if (document.getElementById('view-mine').classList.contains('active')) renderMineView();
+  } catch (e) {
+    // Silent fail — search API may be rate-limited
+    state.mineReviewRequested = new Set();
+  }
+}
+
+function getMyTickets(filter = 'all') {
+  if (!state.currentUser) return [];
+  const me = state.currentUser.login;
+
+  return state.allItems.filter(i => {
+    const isAssigned = (i.assignees || []).some(a => a.login === me);
+    const isCreated = i.user?.login === me;
+    const isMentioned = state.mineMentioned.has(i.number);
+    const isReviewRequested = !!i.pull_request && state.mineReviewRequested.has(i.number);
+
+    switch (filter) {
+      case 'assigned': return isAssigned;
+      case 'created': return isCreated;
+      case 'mentioned': return isMentioned;
+      case 'review': return isReviewRequested;
+      default: return isAssigned || isCreated || isMentioned || isReviewRequested;
+    }
+  });
+}
+
+function updateMineBadge() {
+  const assigned = getMyTickets('assigned').filter(i => i.state === 'open').length;
+  const created = getMyTickets('created').filter(i => i.state === 'open').length;
+  const mentioned = getMyTickets('mentioned').filter(i => i.state === 'open').length;
+  const review = getMyTickets('review').length;
+  const total = getMyTickets('all').filter(i => i.state === 'open').length;
+
+  document.getElementById('mineTabBadge').textContent = total;
+  const a = document.getElementById('mineAssignedBadge');
+  const c = document.getElementById('mineCreatedBadge');
+  const m = document.getElementById('mineMentionedBadge');
+  const r = document.getElementById('mineReviewBadge');
+  if (a) a.textContent = assigned;
+  if (c) c.textContent = created;
+  if (m) m.textContent = mentioned;
+  if (r) r.textContent = review;
+}
+
+function renderMineView() {
+  const header = document.getElementById('mineHeader');
+
+  if (!state.currentUser) {
+    header.innerHTML = `
+      <div class="chart-card" style="text-align:center;padding:40px 20px">
+        <div style="font-size:40px;margin-bottom:12px">🔐</div>
+        <h3 style="font-size:16px;margin-bottom:8px;color:var(--text-primary)">Token Required</h3>
+        <p style="color:var(--text-secondary);font-size:14px">To see tickets assigned to you, you need a GitHub token that identifies you as a user.</p>
+        <p style="color:var(--text-muted);font-size:13px;margin-top:8px">Paste your token in the input field above and reload.</p>
+      </div>
+    `;
+    document.getElementById('mineStats').style.display = 'none';
+    document.getElementById('mineTabs').style.display = 'none';
+    document.getElementById('mineToolbar').style.display = 'none';
+    document.getElementById('mineList').innerHTML = '';
+    return;
+  }
+
+  const user = state.currentUser;
+  header.innerHTML = `
+    <div class="today-strip" style="margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <img src="${user.avatar_url}&s=96" style="width:48px;height:48px;border-radius:50%;border:2px solid var(--border)">
+        <div>
+          <div style="font-size:18px;font-weight:700">${escHtml(user.name || user.login)}</div>
+          <div style="font-family:JetBrains Mono,monospace;font-size:12px;color:var(--text-muted)">@${escHtml(user.login)}</div>
+        </div>
+      </div>
+      <div style="flex:1"></div>
+      <div style="text-align:right;font-size:12px;color:var(--text-secondary)">
+        Your dashboard in <strong style="color:var(--text-primary);font-family:JetBrains Mono,monospace">${escHtml(state.repo)}</strong>
+      </div>
+    </div>
+  `;
+
+  // Compute stats
+  const assigned = getMyTickets('assigned');
+  const assignedOpen = assigned.filter(i => i.state === 'open');
+  const created = getMyTickets('created');
+  const createdOpen = created.filter(i => i.state === 'open');
+  const review = getMyTickets('review');
+
+  // Stale assignments (no update in 14d)
+  const now = Date.now();
+  const staleAssigned = assignedOpen.filter(i => (now - new Date(i.updated_at)) / 86400000 > 14).length;
+
+  // Closed by me this week
+  const weekAgo = now - 7 * 86400000;
+  const closedThisWeek = state.issues.filter(i =>
+    i.closed_at &&
+    new Date(i.closed_at).getTime() >= weekAgo &&
+    (i.assignees || []).some(a => a.login === user.login)
+  ).length;
+
+  // Avg age of my open assignments
+  const avgAge = assignedOpen.length
+    ? assignedOpen.reduce((s, i) => s + (now - new Date(i.created_at)), 0) / assignedOpen.length / 86400000
+    : 0;
+
+  document.getElementById('mineStats').style.display = 'grid';
+  document.getElementById('mineStats').innerHTML = `
+    <div class="stat-card clickable" onclick="setMineFilter('assigned', document.querySelector('[data-filter=assigned]'))">
+      <div class="stat-icon open">⭐</div>
+      <div>
+        <div class="stat-label">Assigned to Me</div>
+        <div class="stat-value">${assignedOpen.length}</div>
+        <div class="stat-sub">${assigned.length} total (incl. closed)</div>
+      </div>
+    </div>
+    <div class="stat-card clickable" onclick="setMineFilter('created', document.querySelector('[data-filter=created]'))">
+      <div class="stat-icon total">＋</div>
+      <div>
+        <div class="stat-label">Created by Me</div>
+        <div class="stat-value">${createdOpen.length}</div>
+        <div class="stat-sub">${created.length} total</div>
+      </div>
+    </div>
+    <div class="stat-card clickable" onclick="setMineFilter('review', document.querySelector('[data-filter=review]'))">
+      <div class="stat-icon pr">👁</div>
+      <div>
+        <div class="stat-label">Review Requested</div>
+        <div class="stat-value">${review.length}</div>
+        <div class="stat-sub">Open PRs awaiting your review</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon warn">⏱</div>
+      <div>
+        <div class="stat-label">Avg Age of Mine</div>
+        <div class="stat-value">${avgAge.toFixed(0)}<span style="font-size:14px;color:var(--text-muted)">d</span></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon closed">✓</div>
+      <div>
+        <div class="stat-label">Closed This Week</div>
+        <div class="stat-value">${closedThisWeek}</div>
+        <div class="stat-sub">Your closed assignments</div>
+      </div>
+    </div>
+    <div class="stat-card ${staleAssigned > 0 ? 'clickable' : ''}" ${staleAssigned > 0 ? 'onclick="showStaleMine()"' : ''}>
+      <div class="stat-icon danger">⚠</div>
+      <div>
+        <div class="stat-label">Stale Mine (14d+)</div>
+        <div class="stat-value">${staleAssigned}</div>
+        <div class="stat-sub">No update in 2 weeks</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('mineTabs').style.display = 'flex';
+  document.getElementById('mineToolbar').style.display = 'flex';
+
+  // Fire off a mention-scan in the background (non-blocking)
+  scanMentionsInBackground();
+
+  updateMineBadge();
+  renderMineList();
+}
+
+function setMineFilter(filter, btn) {
+  state.mineFilter = filter;
+  document.querySelectorAll('#mineTabs .tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderMineList();
+}
+
+function showStaleMine() {
+  // Open a drill-down of stale "mine" items
+  if (!state.currentUser) return;
+  const me = state.currentUser.login;
+  const now = Date.now();
+  const items = state.issues.filter(i =>
+    i.state === 'open' &&
+    (i.assignees || []).some(a => a.login === me) &&
+    (now - new Date(i.updated_at)) / 86400000 > 14
+  );
+  items.sort((a, b) => new Date(a.updated_at) - new Date(b.updated_at));
+
+  document.getElementById('drillTitle').textContent = 'Your Stale Assignments (14d+ no update)';
+  document.getElementById('drillCount').textContent = items.length;
+  const body = document.getElementById('drillBody');
+
+  if (!items.length) {
+    body.innerHTML = '<div class="state-msg"><span class="icon">✨</span>All caught up! No stale items.</div>';
+  } else {
+    body.innerHTML = items.map(i => {
+      const days = Math.floor((now - new Date(i.updated_at)) / 86400000);
+      return `
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 10px;border-bottom:1px solid var(--border);cursor:pointer" onmouseover="this.style.background='var(--bg-secondary)'" onmouseout="this.style.background='transparent'" onclick="closeDrill();openIssue(${i.number})">
+          <div style="width:20px"><svg width="16" height="16" viewBox="0 0 16 16" fill="var(--accent-red)"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;font-size:14px"><span style="font-family:JetBrains Mono,monospace;color:var(--text-muted);font-weight:400">#${i.number}</span> ${escHtml(i.title)}</div>
+            <div style="font-size:12px;color:var(--accent-red);margin-top:2px">${days} days stale · by ${escHtml(i.user?.login)} · opened ${relativeTime(i.created_at)}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  document.getElementById('drillModal').classList.add('active');
+}
+
+function renderMineList() {
+  if (!state.currentUser) return;
+
+  const search = (document.getElementById('mineSearchInput')?.value || '').toLowerCase();
+  const stateFilter = document.getElementById('mineStateSelect')?.value || 'open';
+  const sort = document.getElementById('mineSortSelect')?.value || 'updated';
+
+  let items = getMyTickets(state.mineFilter);
+
+  if (stateFilter !== 'all') items = items.filter(i => i.state === stateFilter);
+  if (search) {
+    items = items.filter(i => {
+      const text = `${i.title} ${i.body || ''} #${i.number}`.toLowerCase();
+      return text.includes(search);
+    });
+  }
+
+  const now = Date.now();
+  items.sort((a, b) => {
+    switch (sort) {
+      case 'newest': return new Date(b.created_at) - new Date(a.created_at);
+      case 'oldest': return new Date(a.created_at) - new Date(b.created_at);
+      case 'priority': {
+        // Stale first (longer since update = higher priority)
+        return new Date(a.updated_at) - new Date(b.updated_at);
+      }
+      default: return new Date(b.updated_at) - new Date(a.updated_at);
+    }
+  });
+
+  const container = document.getElementById('mineList');
+  if (!items.length) {
+    container.innerHTML = `
+      <div class="state-msg">
+        <span class="icon">✨</span>
+        ${state.mineFilter === 'all' ? 'Nothing assigned to you' : `No ${state.mineFilter} items`}
+        <div class="sub">${state.mineFilter === 'review' ? "You're all caught up on reviews" : 'Try changing the state filter or check other tabs'}</div>
+      </div>
+    `;
+    return;
+  }
+
+  const me = state.currentUser.login;
+  container.innerHTML = items.map(i => {
+    const isOpen = i.state === 'open';
+    const isPR = !!i.pull_request;
+    const stateIcon = isOpen
+      ? `<svg viewBox="0 0 16 16"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"/></svg>`
+      : `<svg viewBox="0 0 16 16"><path d="M11.28 6.78a.75.75 0 0 0-1.06-1.06L7.25 8.69 5.78 7.22a.75.75 0 0 0-1.06 1.06l2 2a.75.75 0 0 0 1.06 0l3.5-3.5Z"/><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0Zm-1.5 0a6.5 6.5 0 1 0-13 0 6.5 6.5 0 0 0 13 0Z"/></svg>`;
+
+    const labels = (i.labels || []).slice(0, 4).map(l => {
+      const bg = `#${l.color}`;
+      return `<span class="label-tag" style="background:${bg}33;color:${bg};border:1px solid ${bg}55">${escHtml(l.name)}</span>`;
+    }).join('');
+
+    // Role chips — why this is "mine"
+    const isAssigned = (i.assignees || []).some(a => a.login === me);
+    const isCreated = i.user?.login === me;
+    const isReview = isPR && state.mineReviewRequested.has(i.number);
+    const isMentioned = state.mineMentioned.has(i.number);
+
+    const roleChips = [];
+    if (isAssigned) roleChips.push(`<span style="font-size:10px;font-weight:700;color:var(--accent-green);background:var(--accent-green-bg);padding:2px 6px;border-radius:4px">ASSIGNED</span>`);
+    if (isCreated) roleChips.push(`<span style="font-size:10px;font-weight:700;color:var(--accent-blue);background:var(--accent-blue-bg);padding:2px 6px;border-radius:4px">CREATED</span>`);
+    if (isReview) roleChips.push(`<span style="font-size:10px;font-weight:700;color:var(--accent-purple);background:var(--accent-purple-bg);padding:2px 6px;border-radius:4px">REVIEW</span>`);
+    if (isMentioned && !isAssigned && !isCreated) roleChips.push(`<span style="font-size:10px;font-weight:700;color:var(--accent-orange);background:var(--accent-orange-bg);padding:2px 6px;border-radius:4px">MENTIONED</span>`);
+
+    const days = Math.floor((now - new Date(i.updated_at)) / 86400000);
+    const urgencyLabel = isOpen && days > 14
+      ? `<span style="color:var(--accent-red);font-weight:600">${days}d no update</span>`
+      : '';
+
+    return `
+      <div class="issue-row" onclick="openIssue(${i.number})">
+        <div class="issue-state-icon ${isOpen ? 'open' : 'closed'}">${stateIcon}</div>
+        <div class="issue-body">
+          <div class="issue-title">
+            <span class="issue-number">#${i.number}</span>
+            ${isPR ? '<span style="color:var(--accent-purple);font-size:10px;font-weight:700;margin-right:4px">PR</span>' : ''}
+            ${escHtml(i.title)}
+            <span class="issue-labels">${labels}</span>
+          </div>
+          <div class="issue-meta">
+            ${roleChips.join(' ')}
+            <span>opened ${relativeTime(i.created_at)}${i.user?.login !== me ? ` by ${escHtml(i.user?.login)}` : ''}</span>
+            <span>updated ${relativeTime(i.updated_at)}</span>
+            ${urgencyLabel ? `<span>·</span>${urgencyLabel}` : ''}
+          </div>
+        </div>
+        <div class="issue-right">
+          ${i.comments ? `<div class="comment-count"><svg viewBox="0 0 16 16"><path d="M1 2.75C1 1.784 1.784 1 2.75 1h10.5c.966 0 1.75.784 1.75 1.75v7.5A1.75 1.75 0 0 1 13.25 12H9.06l-2.573 2.573A1.458 1.458 0 0 1 4 13.543V12H2.75A1.75 1.75 0 0 1 1 10.25Z"/></svg>${i.comments}</div>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// Background scan for @mentions in issue bodies (comments would need extra fetches per-issue)
+function scanMentionsInBackground() {
+  if (!state.currentUser || state.mineMentioned.size > 0) return;
+  const me = state.currentUser.login.toLowerCase();
+  const pattern = new RegExp(`@${me}\\b`, 'i');
+
+  // Scan body text of all items (already have this data, no API calls)
+  state.allItems.forEach(i => {
+    if (i.body && pattern.test(i.body) && i.user?.login !== state.currentUser.login) {
+      state.mineMentioned.add(i.number);
+    }
+  });
+  updateMineBadge();
+}
+
+/* ════════════════════════════════════════════════════════════════
+    ASSIGNEES REPORT VIEW
+   ════════════════════════════════════════════════════════════════ */
+function renderAssigneesView() {
+  document.getElementById('assigneesControls').style.display = 'flex';
+
+  // Populate label dropdown if empty
+  const labelSel = document.getElementById('assigneesLabelFilter');
+  if (labelSel.options.length <= 1) {
+    const labels = {};
+    state.issues.forEach(i => (i.labels || []).forEach(l => {
+      labels[l.name] = (labels[l.name] || 0) + 1;
+    }));
+    const sorted = Object.entries(labels).sort((a,b) => b[1] - a[1]).slice(0, 30);
+    sorted.forEach(([name, count]) => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = `${name} (${count})`;
+      labelSel.appendChild(opt);
+    });
+  }
+
+  const labelFilter = labelSel.value;
+  const search = document.getElementById('assigneesSearch').value.toLowerCase();
+  const sortBy = document.getElementById('assigneesSort').value;
+
+  // Filter issues by label if set
+  const pool = state.issues.filter(i => {
+    if (labelFilter !== 'all' && !i.labels.some(l => l.name === labelFilter)) return false;
+    return true;
+  });
+
+  // Build per-assignee stats
+  const now = Date.now();
+  const assignees = {};
+  pool.forEach(i => {
+    (i.assignees || []).forEach(a => {
+      if (!assignees[a.login]) {
+        assignees[a.login] = {
+          login: a.login,
+          avatar: a.avatar_url,
+          open: 0,
+          closed: 0,
+          p1: 0, p2: 0, p3: 0, p4: 0,
+          totalResolveDays: 0,
+          resolveCount: 0,
+          staleCount: 0,  // open > 14d no update
+          items: []
+        };
+      }
+      const s = assignees[a.login];
+      s.items.push(i);
+      if (i.state === 'open') {
+        s.open++;
+        if ((now - new Date(i.updated_at)) / 86400000 > 14) s.staleCount++;
+      } else {
+        s.closed++;
+        if (i.closed_at) {
+          s.totalResolveDays += (new Date(i.closed_at) - new Date(i.created_at)) / 86400000;
+          s.resolveCount++;
+        }
+      }
+      const sev = getSeverity(i);
+      if (sev === 'P1') s.p1++;
+      else if (sev === 'P2') s.p2++;
+      else if (sev === 'P3') s.p3++;
+      else if (sev === 'P4') s.p4++;
+    });
+  });
+
+  // Also include users who only have unassigned items? No — only assignees.
+  let list = Object.values(assignees);
+  if (search) list = list.filter(a => a.login.toLowerCase().includes(search));
+
+  list.sort((a, b) => {
+    switch (sortBy) {
+      case 'total': return (b.open + b.closed) - (a.open + a.closed);
+      case 'resolved': return b.closed - a.closed;
+      case 'stale': return b.staleCount - a.staleCount;
+      case 'speed': {
+        const aAvg = a.resolveCount ? a.totalResolveDays / a.resolveCount : Infinity;
+        const bAvg = b.resolveCount ? b.totalResolveDays / b.resolveCount : Infinity;
+        return aAvg - bAvg;
+      }
+      default: return b.open - a.open;
+    }
+  });
+
+  const content = document.getElementById('assigneesContent');
+
+  if (!list.length) {
+    content.innerHTML = '<div class="state-msg"><span class="icon">📭</span>No assignees match the filters</div>';
+    return;
+  }
+
+  // Summary header
+  const totalOpen = list.reduce((s,a) => s+a.open, 0);
+  const totalClosed = list.reduce((s,a) => s+a.closed, 0);
+  const totalStale = list.reduce((s,a) => s+a.staleCount, 0);
+
+  const maxOpen = Math.max(...list.map(a => a.open + a.closed), 1);
+
+  content.innerHTML = `
+    <div class="stats-grid" style="margin-bottom:18px">
+      <div class="stat-card"><div class="stat-icon total">👥</div><div><div class="stat-label">People</div><div class="stat-value">${list.length}</div></div></div>
+      <div class="stat-card"><div class="stat-icon open">●</div><div><div class="stat-label">Total Open</div><div class="stat-value">${totalOpen}</div></div></div>
+      <div class="stat-card"><div class="stat-icon closed">✓</div><div><div class="stat-label">Total Resolved</div><div class="stat-value">${totalClosed}</div></div></div>
+      <div class="stat-card"><div class="stat-icon danger">⚠</div><div><div class="stat-label">Stale (14d+)</div><div class="stat-value">${totalStale}</div></div></div>
+    </div>
+
+    <div class="chart-card" style="padding:0;overflow:hidden">
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;min-width:900px">
+          <thead>
+            <tr style="background:var(--bg-tertiary);color:var(--text-secondary);font-size:11px;text-transform:uppercase;letter-spacing:0.5px">
+              <th style="text-align:left;padding:12px 14px;position:sticky;left:0;background:var(--bg-tertiary);z-index:2">Assignee</th>
+              <th style="text-align:right;padding:12px 10px">Open</th>
+              <th style="text-align:right;padding:12px 10px;color:var(--accent-red)">P1</th>
+              <th style="text-align:right;padding:12px 10px;color:var(--accent-orange)">P2</th>
+              <th style="text-align:right;padding:12px 10px;color:var(--accent-yellow)">P3</th>
+              <th style="text-align:right;padding:12px 10px">P4</th>
+              <th style="text-align:right;padding:12px 10px">Resolved</th>
+              <th style="text-align:right;padding:12px 10px">Total</th>
+              <th style="text-align:right;padding:12px 10px" title="Average days from creation to close">Avg Resolve</th>
+              <th style="text-align:right;padding:12px 10px">Stale</th>
+              <th style="text-align:left;padding:12px 14px">Workload</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(a => {
+              const avgResolve = a.resolveCount ? (a.totalResolveDays / a.resolveCount).toFixed(1) : '—';
+              const total = a.open + a.closed;
+              const openPct = total ? (a.open / total * 100) : 0;
+              const closedPct = total ? (a.closed / total * 100) : 0;
+              return `
+                <tr style="border-bottom:1px solid var(--border);transition:background 0.1s;cursor:pointer" onmouseover="this.style.background='var(--bg-tertiary)'" onmouseout="this.style.background='transparent'" onclick="showAssigneeDetail('${escHtml(a.login).replace(/'/g,'&apos;')}')">
+                  <td style="padding:12px 14px;position:sticky;left:0;background:var(--bg-secondary);z-index:1">
+                    <div style="display:flex;align-items:center;gap:10px">
+                      <img src="${a.avatar}&s=48" style="width:28px;height:28px;border-radius:50%">
+                      <div>
+                        <div style="font-weight:600">${escHtml(a.login)}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="text-align:right;padding:12px 10px;font-family:JetBrains Mono,monospace;color:var(--accent-green);font-weight:600">${a.open}</td>
+                  <td style="text-align:right;padding:12px 10px;font-family:JetBrains Mono,monospace;color:${a.p1 > 0 ? 'var(--accent-red)' : 'var(--text-muted)'}">${a.p1}</td>
+                  <td style="text-align:right;padding:12px 10px;font-family:JetBrains Mono,monospace;color:${a.p2 > 0 ? 'var(--accent-orange)' : 'var(--text-muted)'}">${a.p2}</td>
+                  <td style="text-align:right;padding:12px 10px;font-family:JetBrains Mono,monospace;color:${a.p3 > 0 ? 'var(--accent-yellow)' : 'var(--text-muted)'}">${a.p3}</td>
+                  <td style="text-align:right;padding:12px 10px;font-family:JetBrains Mono,monospace;color:var(--text-muted)">${a.p4}</td>
+                  <td style="text-align:right;padding:12px 10px;font-family:JetBrains Mono,monospace;color:var(--accent-purple);font-weight:600">${a.closed}</td>
+                  <td style="text-align:right;padding:12px 10px;font-family:JetBrains Mono,monospace">${total}</td>
+                  <td style="text-align:right;padding:12px 10px;font-family:JetBrains Mono,monospace;color:var(--text-secondary)">${avgResolve}${avgResolve !== '—' ? 'd' : ''}</td>
+                  <td style="text-align:right;padding:12px 10px;font-family:JetBrains Mono,monospace;color:${a.staleCount > 0 ? 'var(--accent-red)' : 'var(--text-muted)'}">${a.staleCount}</td>
+                  <td style="padding:12px 14px;min-width:180px">
+                    <div style="display:flex;height:8px;background:var(--bg-tertiary);border-radius:4px;overflow:hidden">
+                      <div style="width:${openPct}%;background:var(--accent-green)" title="Open: ${a.open}"></div>
+                      <div style="width:${closedPct}%;background:var(--accent-purple)" title="Closed: ${a.closed}"></div>
+                    </div>
+                    <div style="font-size:10px;color:var(--text-muted);margin-top:4px;font-family:JetBrains Mono,monospace">${Math.round(openPct)}% open · ${Math.round(closedPct)}% closed</div>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--text-muted);text-align:center">Click any row to see that person's issues · Use Export button to download CSV</div>
+  `;
+}
+
+function showAssigneeDetail(login) {
+  const labelFilter = document.getElementById('assigneesLabelFilter').value;
+  let items = state.issues.filter(i => (i.assignees || []).some(a => a.login === login));
+  if (labelFilter !== 'all') items = items.filter(i => i.labels.some(l => l.name === labelFilter));
+
+  // Sort: open first, then by severity, then by staleness
+  const sevRank = { P1: 1, P2: 2, P3: 3, P4: 4 };
+  items.sort((a, b) => {
+    if (a.state !== b.state) return a.state === 'open' ? -1 : 1;
+    const sa = sevRank[getSeverity(a)] || 9;
+    const sb = sevRank[getSeverity(b)] || 9;
+    if (sa !== sb) return sa - sb;
+    return new Date(a.updated_at) - new Date(b.updated_at);
+  });
+
+  const now = Date.now();
+  document.getElementById('drillTitle').textContent = `Issues assigned to ${login}`;
+  document.getElementById('drillCount').textContent = items.length;
+  const body = document.getElementById('drillBody');
+
+  if (!items.length) {
+    body.innerHTML = '<div class="state-msg"><span class="icon">✨</span>Nothing assigned</div>';
+  } else {
+    body.innerHTML = items.map(i => {
+      const isOpen = i.state === 'open';
+      const sev = getSeverity(i);
+      const sevColor = sev === 'P1' ? 'var(--accent-red)' : sev === 'P2' ? 'var(--accent-orange)' : sev === 'P3' ? 'var(--accent-yellow)' : 'var(--text-muted)';
+      const days = Math.floor((now - new Date(i.updated_at)) / 86400000);
+      const resolvedInfo = !isOpen && i.closed_at
+        ? ` · resolved in ${Math.floor((new Date(i.closed_at) - new Date(i.created_at)) / 86400000)}d`
+        : '';
+      const labels = (i.labels || []).slice(0, 3).map(l => {
+        const bg = `#${l.color}`;
+        return `<span class="label-tag" style="background:${bg}33;color:${bg};border:1px solid ${bg}55">${escHtml(l.name)}</span>`;
+      }).join('');
+
+      return `
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 10px;border-bottom:1px solid var(--border);cursor:pointer" onmouseover="this.style.background='var(--bg-secondary)'" onmouseout="this.style.background='transparent'" onclick="closeDrill();openIssue(${i.number})">
+          <div style="width:20px">
+            ${isOpen
+              ? `<svg width="16" height="16" viewBox="0 0 16 16" fill="var(--accent-green)"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.5"/></svg>`
+              : `<svg width="16" height="16" viewBox="0 0 16 16" fill="var(--accent-purple)"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 8l2 2 3-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+          </div>
+          ${sev ? `<span style="background:${sevColor}22;color:${sevColor};padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;font-family:JetBrains Mono,monospace">${sev}</span>` : ''}
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;font-size:14px"><span style="font-family:JetBrains Mono,monospace;color:var(--text-muted);font-weight:400">#${i.number}</span> ${escHtml(i.title)} <span style="margin-left:6px">${labels}</span></div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px">
+              ${isOpen ? `${days}d since last update` : `closed ${relativeTime(i.closed_at)}`}${resolvedInfo}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+  document.getElementById('drillModal').classList.add('active');
+}
+
+function exportAssigneeReport() {
+  const labelFilter = document.getElementById('assigneesLabelFilter').value;
+  const pool = state.issues.filter(i => {
+    if (labelFilter !== 'all' && !i.labels.some(l => l.name === labelFilter)) return false;
+    return true;
+  });
+
+  const now = Date.now();
+  const assignees = {};
+  pool.forEach(i => {
+    (i.assignees || []).forEach(a => {
+      if (!assignees[a.login]) assignees[a.login] = {
+        login: a.login, open: 0, closed: 0, p1: 0, p2: 0, p3: 0, p4: 0,
+        totalResolveDays: 0, resolveCount: 0, staleCount: 0
+      };
+      const s = assignees[a.login];
+      if (i.state === 'open') {
+        s.open++;
+        if ((now - new Date(i.updated_at)) / 86400000 > 14) s.staleCount++;
+      } else {
+        s.closed++;
+        if (i.closed_at) {
+          s.totalResolveDays += (new Date(i.closed_at) - new Date(i.created_at)) / 86400000;
+          s.resolveCount++;
+        }
+      }
+      const sev = getSeverity(i);
+      if (sev === 'P1') s.p1++;
+      else if (sev === 'P2') s.p2++;
+      else if (sev === 'P3') s.p3++;
+      else if (sev === 'P4') s.p4++;
+    });
+  });
+
+  const headers = ['Assignee','Open','P1','P2','P3','P4','Resolved','Total','Avg Resolve Days','Stale (14d+)'];
+  const rows = Object.values(assignees)
+    .sort((a,b) => b.open - a.open)
+    .map(a => {
+      const avg = a.resolveCount ? (a.totalResolveDays / a.resolveCount).toFixed(1) : '';
+      return [a.login, a.open, a.p1, a.p2, a.p3, a.p4, a.closed, a.open+a.closed, avg, a.staleCount].join(',');
+    });
+
+  const csv = headers.join(',') + '\n' + rows.join('\n');
+  const filterSuffix = labelFilter !== 'all' ? `_${labelFilter.replace(/[^a-z0-9]/gi,'_')}` : '';
+  downloadFile(csv, `${state.repo.replace('/','_')}_assignee_report${filterSuffix}_${todayStamp()}.csv`, 'text/csv');
+}
+
+/* ════════════════════════════════════════════════════════════════
+    REOPENED ISSUES VIEW
+   ════════════════════════════════════════════════════════════════ */
+let _reopenedCache = { repo: '', data: null };
+
+async function renderReopenedView() {
+  const content = document.getElementById('reopenedContent');
+
+  // Use cache if same repo (reopened data doesn't change frequently)
+  if (_reopenedCache.repo !== state.repo) {
+    _reopenedCache = { repo: state.repo, data: null };
+  }
+
+  if (_reopenedCache.data) {
+    displayReopenedData(_reopenedCache.data);
+    return;
+  }
+
+  content.innerHTML = `
+    <div class="chart-card" style="text-align:center;padding:40px 20px">
+      <div class="spinner"></div>
+      <h3 style="font-size:14px;color:var(--text-secondary);margin-top:12px">Scanning for reopened issues…</h3>
+      <p style="color:var(--text-muted);font-size:12px;margin-top:6px">This checks timeline events — may take a moment for large repos</p>
+      <p style="color:var(--text-muted);font-size:11px;margin-top:4px" id="reopenedProgress"></p>
+    </div>
+  `;
+
+  try {
+    // Use GitHub search to find issues that have been reopened at least once
+    // This is MUCH faster than scanning all timelines
+    const q = `repo:${state.repo}+is:issue+reopened:>1970-01-01`;
+    let reopenedCandidates = [];
+
+    // Try search first (much more efficient)
+    try {
+      let page = 1;
+      while (page <= 3) {  // cap at 300 results
+        const res = await gh(`/search/issues?q=${q}&per_page=100&page=${page}`);
+        if (!res.items?.length) break;
+        reopenedCandidates.push(...res.items);
+        if (res.items.length < 100) break;
+        page++;
+      }
+    } catch (e) {
+      // Search API may be rate-limited — fall back to scanning recent closed+reopened
+      console.warn('Search failed, using fallback', e);
+    }
+
+    // If search didn't return anything, scan closed issues' timelines (slower)
+    if (!reopenedCandidates.length) {
+      const closedIssues = state.issues.filter(i => i.closed_at).slice(0, 100);
+      const progress = document.getElementById('reopenedProgress');
+      let checked = 0;
+
+      for (const issue of closedIssues) {
+        if (progress) progress.textContent = `Checking ${++checked} of ${closedIssues.length}…`;
+        try {
+          const events = await gh(`/repos/${state.repo}/issues/${issue.number}/events?per_page=100`);
+          const hasReopen = events.some(e => e.event === 'reopened');
+          if (hasReopen) reopenedCandidates.push({ ...issue, _events: events });
+        } catch (e) { /* skip */ }
+      }
+    }
+
+    // Dedupe and match against current state
+    const issueMap = {};
+    state.issues.forEach(i => issueMap[i.number] = i);
+    const reopened = reopenedCandidates
+      .map(r => issueMap[r.number] || r)
+      .filter((v, i, arr) => arr.findIndex(x => x.number === v.number) === i);
+
+    // Fetch timeline events for each to count reopens (limited to top 50 for perf)
+    const withEvents = await Promise.all(reopened.slice(0, 80).map(async (issue) => {
+      try {
+        if (issue._events) {
+          const reopenEvents = issue._events.filter(e => e.event === 'reopened');
+          return { ...issue, reopenCount: reopenEvents.length, reopenEvents };
+        }
+        const events = await gh(`/repos/${state.repo}/issues/${issue.number}/events?per_page=100`);
+        const reopenEvents = events.filter(e => e.event === 'reopened');
+        return { ...issue, reopenCount: reopenEvents.length, reopenEvents };
+      } catch (e) {
+        return { ...issue, reopenCount: 0, reopenEvents: [] };
+      }
+    }));
+
+    _reopenedCache.data = withEvents.filter(i => i.reopenCount > 0);
+    displayReopenedData(_reopenedCache.data);
+  } catch (e) {
+    content.innerHTML = `<div class="error-box" style="display:flex">Failed to load reopened issues: ${escHtml(e.message)}</div>`;
+  }
+}
+
+function displayReopenedData(items) {
+  const content = document.getElementById('reopenedContent');
+  document.getElementById('reopenedTabBadge').textContent = items.length;
+
+  if (!items.length) {
+    content.innerHTML = `
+      <div class="state-msg">
+        <span class="icon">✨</span>
+        No reopened issues found
+        <div class="sub">All closed issues stayed closed — good sign!</div>
+      </div>
+    `;
+    return;
+  }
+
+  // Sort by most reopens first, then most recent
+  items.sort((a, b) => {
+    if (b.reopenCount !== a.reopenCount) return b.reopenCount - a.reopenCount;
+    return new Date(b.updated_at) - new Date(a.updated_at);
+  });
+
+  const totalReopens = items.reduce((s, i) => s + i.reopenCount, 0);
+  const currentlyOpen = items.filter(i => i.state === 'open').length;
+  const multipleReopens = items.filter(i => i.reopenCount > 1).length;
+
+  // Group by assignee for a quick picture
+  const byAssignee = {};
+  items.forEach(i => {
+    if (i.state === 'open' && i.assignees?.length) {
+      i.assignees.forEach(a => {
+        if (!byAssignee[a.login]) byAssignee[a.login] = { count: 0, avatar: a.avatar_url };
+        byAssignee[a.login].count++;
+      });
+    }
+  });
+  const topReopenOwners = Object.entries(byAssignee).sort((a,b) => b[1].count - a[1].count).slice(0, 5);
+
+  content.innerHTML = `
+    <div class="stats-grid" style="margin-bottom:18px">
+      <div class="stat-card"><div class="stat-icon warn">🔄</div><div><div class="stat-label">Reopened Issues</div><div class="stat-value">${items.length}</div></div></div>
+      <div class="stat-card"><div class="stat-icon total">↻</div><div><div class="stat-label">Total Reopens</div><div class="stat-value">${totalReopens}</div></div></div>
+      <div class="stat-card"><div class="stat-icon open">●</div><div><div class="stat-label">Currently Open</div><div class="stat-value">${currentlyOpen}</div></div></div>
+      <div class="stat-card"><div class="stat-icon danger">⚠</div><div><div class="stat-label">Reopened 2×+</div><div class="stat-value">${multipleReopens}</div></div></div>
+    </div>
+
+    ${topReopenOwners.length ? `
+    <div class="chart-card" style="margin-bottom:16px">
+      <h3>Assignees with Reopened Work</h3>
+      ${topReopenOwners.map(([login, s]) => `
+        <div class="person-row">
+          <img class="person-avatar" src="${s.avatar}&s=56">
+          <div class="person-name">${escHtml(login)}</div>
+          <div class="person-stats"><span style="color:var(--accent-orange)">${s.count} open reopened</span></div>
+        </div>
+      `).join('')}
+    </div>
+    ` : ''}
+
+    <div class="chart-card" style="padding:0;overflow:hidden">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <h3 style="font-size:13px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin:0">All Reopened Issues</h3>
+        <span style="font-size:11px;color:var(--text-muted)">Click any row for full timeline</span>
+      </div>
+      <div>
+        ${items.map(i => {
+          const isOpen = i.state === 'open';
+          const sev = getSeverity(i);
+          const sevColor = sev === 'P1' ? 'var(--accent-red)' : sev === 'P2' ? 'var(--accent-orange)' : sev === 'P3' ? 'var(--accent-yellow)' : 'var(--text-muted)';
+          const lastReopen = i.reopenEvents?.[i.reopenEvents.length - 1];
+
+          const assignees = (i.assignees || []).slice(0, 3).map(a =>
+            `<img src="${a.avatar_url}&s=40" style="width:22px;height:22px;border-radius:50%;margin-left:-4px;border:2px solid var(--bg-secondary)" title="${escHtml(a.login)}">`
+          ).join('');
+
+          return `
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.1s" onmouseover="this.style.background='var(--bg-tertiary)'" onmouseout="this.style.background='transparent'" onclick="openIssue(${i.number})">
+              <span style="background:var(--accent-orange-bg);color:var(--accent-orange);padding:3px 8px;border-radius:4px;font-size:11px;font-weight:700;font-family:JetBrains Mono,monospace;min-width:40px;text-align:center" title="Reopened ${i.reopenCount}×">↻ ${i.reopenCount}×</span>
+              ${sev ? `<span style="background:${sevColor}22;color:${sevColor};padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;font-family:JetBrains Mono,monospace">${sev}</span>` : ''}
+              <div style="width:12px;height:12px;border-radius:50%;background:${isOpen ? 'var(--accent-green)' : 'var(--accent-purple)'}" title="${i.state}"></div>
+              <div style="flex:1;min-width:0">
+                <div style="font-weight:600;font-size:14px"><span style="font-family:JetBrains Mono,monospace;color:var(--text-muted);font-weight:400">#${i.number}</span> ${escHtml(i.title)}</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px">
+                  by ${escHtml(i.user?.login)} · opened ${relativeTime(i.created_at)}
+                  ${lastReopen ? ` · last reopened ${relativeTime(lastReopen.created_at)} by ${escHtml(lastReopen.actor?.login || '?')}` : ''}
+                  · ${isOpen ? '<span style="color:var(--accent-green)">currently open</span>' : '<span style="color:var(--accent-purple)">closed again</span>'}
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:4px;white-space:nowrap">
+                ${assignees || '<span style="color:var(--text-muted);font-size:11px;font-style:italic">unassigned</span>'}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--text-muted);text-align:center">Tip: issues reopened multiple times often indicate incomplete fixes or miscommunication</div>
+  `;
+}
+
+/* ════════════════════════════════════════════════════════════════
+    EXPORT
+   ════════════════════════════════════════════════════════════════ */
+function exportCSV(type) {
+  const data = type === 'issues' ? state.issues : state.prs;
+  if (!data.length) { showToast('No data to export', 'error'); return; }
+
+  const headers = ['Number','Title','State','Author','Assignees','Labels','Milestone','Comments','Created','Updated','Closed','URL'];
+  if (type === 'prs') headers.push('Merged','Additions','Deletions','Changed Files');
+
+  const rows = data.map(i => {
+    const row = [
+      i.number,
+      csvEsc(i.title),
+      i.state,
+      csvEsc(i.user?.login || ''),
+      csvEsc((i.assignees||[]).map(a => a.login).join('; ')),
+      csvEsc((i.labels||[]).map(l => l.name).join('; ')),
+      csvEsc(i.milestone?.title || ''),
+      i.comments,
+      i.created_at,
+      i.updated_at,
+      i.closed_at || '',
+      i.html_url
+    ];
+    if (type === 'prs') {
+      row.push(i.merged ? 'Yes' : 'No', i.additions||'', i.deletions||'', i.changed_files||'');
+    }
+    return row.join(',');
+  });
+
+  const csv = headers.join(',') + '\n' + rows.join('\n');
+  downloadFile(csv, `${state.repo.replace('/','_')}_${type}_${todayStamp()}.csv`, 'text/csv');
+}
+
+function exportJSON(type) {
+  const data = type === 'issues' ? state.issues : state.prs;
+  if (!data.length) { showToast('No data', 'error'); return; }
+  downloadFile(JSON.stringify(data, null, 2), `${state.repo.replace('/','_')}_${type}_${todayStamp()}.json`, 'application/json');
+}
+
+function exportTeamReport() {
+  const users = {};
+  state.issues.forEach(i => {
+    if (i.user?.login) {
+      users[i.user.login] = users[i.user.login] || { opened:0, open:0, assigned:0, closed_by:0, prs:0, merged:0 };
+      users[i.user.login].opened++;
+      if (i.state === 'open') users[i.user.login].open++;
+    }
+    (i.assignees||[]).forEach(a => {
+      users[a.login] = users[a.login] || { opened:0, open:0, assigned:0, closed_by:0, prs:0, merged:0 };
+      users[a.login].assigned++;
+    });
+  });
+  state.prs.forEach(p => {
+    if (p.user?.login) {
+      users[p.user.login] = users[p.user.login] || { opened:0, open:0, assigned:0, closed_by:0, prs:0, merged:0 };
+      users[p.user.login].prs++;
+      if (p.merged) users[p.user.login].merged++;
+    }
+  });
+
+  const headers = ['User','Issues Opened','Currently Open','Assigned','PRs Opened','PRs Merged'];
+  const rows = Object.entries(users).map(([u, s]) =>
+    [u, s.opened, s.open, s.assigned, s.prs, s.merged].join(',')
+  );
+  downloadFile(headers.join(',')+'\n'+rows.join('\n'), `${state.repo.replace('/','_')}_team_${todayStamp()}.csv`, 'text/csv');
+}
+
+function downloadFile(content, name, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a); URL.revokeObjectURL(url);
+  showToast(`Downloaded ${name}`, 'success');
+}
+
+function csvEsc(s) {
+  if (s == null) return '';
+  s = String(s).replace(/"/g, '""');
+  return /[",\n]/.test(s) ? `"${s}"` : s;
+}
+
+function todayStamp() {
+  const d = new Date();
+  return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+}
+
+/* ════════════════════════════════════════════════════════════════
+    HELPERS
+   ════════════════════════════════════════════════════════════════ */
+function pageRange(current, total) {
+  if (total <= 7) return Array.from({length: total}, (_,i) => i+1);
+  if (current <= 3) return [1,2,3,4,'...',total];
+  if (current >= total-2) return [1,'...',total-3,total-2,total-1,total];
+  return [1,'...',current-1,current,current+1,'...',total];
+}
+
+function relativeTime(dateStr) {
+  if (!dateStr) return '';
+  const diff = Date.now() - new Date(dateStr).getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.floor(hrs / 24);
+  if (days < 30) return `${days}d ago`;
+  const months = Math.floor(days / 30);
+  if (months < 12) return `${months}mo ago`;
+  return `${Math.floor(months/12)}y ago`;
+}
+
+function escHtml(s) {
+  const d = document.createElement('div');
+  d.textContent = s == null ? '' : String(s);
+  return d.innerHTML;
+}
+
+// Minimal markdown (links, bold, italic, inline code, line breaks, images)
+function renderMarkdown(text) {
+  if (!text) return '';
+  let html = escHtml(text);
+  // code blocks
+  html = html.replace(/```([\s\S]*?)```/g, (_, code) => `<pre><code>${code}</code></pre>`);
+  // inline code
+  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+  // images ![alt](url)
+  html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
+  // links [text](url)
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  // bold
+  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  // italic
+  html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  // line breaks (outside code)
+  return html;
+}
+
+function showError(msg) {
+  const el = document.getElementById('errorBox');
+  el.textContent = '⚠ ' + msg;
+  el.style.display = 'flex';
+}
+function hideError() { document.getElementById('errorBox').style.display = 'none'; }
+
+function showToast(msg, kind = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = (kind === 'success' ? '✓ ' : '⚠ ') + msg;
+  t.className = `toast show ${kind}`;
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Keyboard: Esc closes drawer
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (document.getElementById('drillModal').classList.contains('active')) closeDrill();
+    else closeDrawer();
+  }
+});
+</script>
+</body>
+</html>
